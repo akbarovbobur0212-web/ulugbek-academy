@@ -9,6 +9,9 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="theme-color" content="#102A43">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/svg+xml" href="icon.svg">
+    <link rel="apple-touch-icon" href="icon.svg">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
@@ -498,6 +501,8 @@
         .btn-primary:hover { background-color: var(--primary-hover); }
         .btn-success { background-color: var(--emerald); color: #FFFFFF; }
         .btn-success:hover { background-color: #065F46; }
+        .btn-tg { background-color: #0369A1; color: #FFFFFF; }
+        .btn-tg:hover { background-color: #075985; }
 
         .btn-edit {
             background-color: #EFF6FF;
@@ -637,7 +642,7 @@
             margin-bottom: 12px;
         }
 
-        .hint-note { font-size: 0.74rem; color: var(--muted); margin-top: 4px; }
+        .hint-note { font-size: 0.74rem; color: var(--muted); margin-top: 4px; line-height: 1.4; }
 
         .viewer-modal {
             display: none;
@@ -838,7 +843,7 @@
                         <label>O'zingizga ma'qul dars kuni va vaqtini tanlang</label>
                         <select id="reg-day" class="form-control" required></select>
                     </div>
-                    <button type="submit" class="btn btn-primary">
+                    <button type="submit" id="reg-submit-btn" class="btn btn-primary">
                         <i class="fa-solid fa-paper-plane"></i> Ro'yxatdan o'tish
                     </button>
                 </form>
@@ -876,6 +881,7 @@
                     <button class="admin-tab" onclick="switchTab('t-courses', this)">Kurslar</button>
                     <button class="admin-tab" onclick="switchTab('t-lessons', this)">Dars videolari</button>
                     <button class="admin-tab" onclick="switchTab('t-apps', this)">Arizalar (<span id="apps-badge">0</span>)</button>
+                    <button class="admin-tab" onclick="switchTab('t-tgbot', this)">TG Bot</button>
                     <button class="admin-tab" onclick="switchTab('t-contact', this)">Aloqa</button>
                     <button class="admin-tab" onclick="switchTab('t-pass', this)">Parol</button>
                 </div>
@@ -985,7 +991,28 @@
                     <div id="adm-apps"></div>
                 </div>
 
-                <!-- Tab 5: Aloqa -->
+                <!-- Tab 5: Telegram Bot sozlamalari -->
+                <div id="t-tgbot" class="admin-section card">
+                    <h3 style="margin-bottom: 10px; font-size: 1rem;">Telegram bot orqali avtomatik ariza yuborish</h3>
+                    <p class="hint-note" style="margin-bottom: 12px;">
+                        O'quvchi ro'yxatdan o'tganda ariza ma'lumotlari shu bot orqali ko'rsatilgan Telegram Chat ID ga avtomatik yuboriladi.
+                    </p>
+                    <div class="form-group">
+                        <label>Telegram Bot Token (@BotFather dan)</label>
+                        <input type="text" id="tg-bot-token" class="form-control" placeholder="Masalan: 7123456789:AAHxyz...">
+                    </div>
+                    <div class="form-group">
+                        <label>Qabul qiluvchi Telegram Chat ID (shaxsiy ID yoki guruh ID)</label>
+                        <input type="text" id="tg-chat-id" class="form-control" placeholder="Masalan: 548192034 yoki -1001234567890">
+                        <p class="hint-note">Avval botingizga kirib <b>/start</b> bosing, keyin <b>@userinfobot</b> dan o'z ID raqamingizni oling.</p>
+                    </div>
+                    <div style="display:flex; flex-direction:column; gap:8px;">
+                        <button class="btn btn-primary" onclick="saveTgBot()"><i class="fa-solid fa-save"></i> Bot sozlamalarini saqlash</button>
+                        <button type="button" class="btn btn-tg" onclick="testTgBot()"><i class="fa-brands fa-telegram"></i> Test xabar yuborish</button>
+                    </div>
+                </div>
+
+                <!-- Tab 6: Aloqa -->
                 <div id="t-contact" class="admin-section card">
                     <h3 style="margin-bottom: 12px; font-size: 1rem;">Admin aloqa ma'lumotlari</h3>
                     <div class="form-group">
@@ -1003,7 +1030,7 @@
                     <button class="btn btn-primary" onclick="saveContact()"><i class="fa-solid fa-save"></i> Saqlash</button>
                 </div>
 
-                <!-- Tab 6: Parol -->
+                <!-- Tab 7: Parol -->
                 <div id="t-pass" class="admin-section card">
                     <h3 style="margin-bottom: 12px; font-size: 1rem;">Admin panel parolini o'zgartirish</h3>
                     <div class="form-group">
@@ -1056,49 +1083,6 @@
     </nav>
 
     <script>
-        /* Talaba kepkasi (grad cap) ikonka va PWA data-manifest */
-        const capSvgMarkup = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" width="192" height="192">
-            <rect width="192" height="192" rx="44" fill="#102A43"/>
-            <polygon points="96,38 164,69 96,100 28,69" fill="#FFFFFF"/>
-            <path d="M56 85V122C56 135 73.9 147 96 147C118.1 147 136 135 136 122V85L96 103L56 85Z" fill="#E2E8F0"/>
-            <line x1="152" y1="73" x2="152" y2="117" stroke="#FBBF24" stroke-width="7.5" stroke-linecap="round"/>
-            <circle cx="152" cy="124" r="9.5" fill="#FBBF24"/>
-        </svg>`;
-        const capIconDataUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(capSvgMarkup);
-
-        (function setupAppIcons() {
-            const linkIcon = document.createElement('link');
-            linkIcon.rel = 'icon';
-            linkIcon.type = 'image/svg+xml';
-            linkIcon.href = capIconDataUrl;
-            document.head.appendChild(linkIcon);
-
-            const appleIcon = document.createElement('link');
-            appleIcon.rel = 'apple-touch-icon';
-            appleIcon.href = capIconDataUrl;
-            document.head.appendChild(appleIcon);
-
-            const manifestObj = {
-                id: "ulugbek-academy-app",
-                name: "Ulug'bek Academy",
-                short_name: "Ulug'bek Academy",
-                start_url: "./",
-                scope: "./",
-                display: "standalone",
-                orientation: "portrait",
-                background_color: "#102A43",
-                theme_color: "#102A43",
-                icons: [
-                    { src: capIconDataUrl, sizes: "192x192", type: "image/svg+xml", purpose: "any" },
-                    { src: capIconDataUrl, sizes: "512x512", type: "image/svg+xml", purpose: "any" }
-                ]
-            };
-            const manifestLink = document.createElement('link');
-            manifestLink.rel = 'manifest';
-            manifestLink.href = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifestObj));
-            document.head.appendChild(manifestLink);
-        })();
-
         let autoPromptFired = false;
         window.addEventListener('beforeinstallprompt', (e) => {
             e.preventDefault();
@@ -1145,6 +1129,10 @@
                 tg: 'ulugbek_academy',
                 ig: 'ulugbek_academy'
             },
+            tgBot: {
+                token: '',
+                chatId: ''
+            },
             applications: []
         };
 
@@ -1160,6 +1148,7 @@
             merged.lessons = Array.isArray(merged.lessons) ? merged.lessons : [];
             merged.applications = Array.isArray(merged.applications) ? merged.applications : [];
             merged.contacts = { ...initialDB.contacts, ...(merged.contacts || {}) };
+            merged.tgBot = { ...initialDB.tgBot, ...(merged.tgBot || {}) };
             if (typeof merged.updatedAt !== 'number') merged.updatedAt = 0;
             return merged;
         }
@@ -1282,6 +1271,59 @@
             el.style.display = 'block';
             clearTimeout(window._t);
             window._t = setTimeout(() => { el.style.display = 'none'; }, 2400);
+        }
+
+        /* TELEGRAM BOTGA AVTOMATIK XABAR YUBORISH */
+        async function sendTelegramMessage(messageText) {
+            const token = (db.tgBot?.token || '').trim();
+            const chatId = (db.tgBot?.chatId || '').trim();
+            if (!token || !chatId) {
+                return { ok: false, reason: 'not_configured' };
+            }
+
+            const endpoint = `https://api.telegram.org/bot${encodeURIComponent(token)}/sendMessage`;
+            const res = await fetch(endpoint, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    chat_id: chatId,
+                    text: messageText
+                })
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok || !data.ok) {
+                return { ok: false, reason: data.description || `HTTP ${res.status}` };
+            }
+            return { ok: true };
+        }
+
+        async function saveTgBot() {
+            const token = document.getElementById('tg-bot-token').value.trim();
+            const chatId = document.getElementById('tg-chat-id').value.trim();
+            db.tgBot = { token, chatId };
+            await saveDB();
+            notify("Telegram bot sozlamalari saqlandi");
+        }
+
+        async function testTgBot() {
+            const token = document.getElementById('tg-bot-token').value.trim();
+            const chatId = document.getElementById('tg-chat-id').value.trim();
+            db.tgBot = { token, chatId };
+            await saveDB();
+
+            if (!token || !chatId) {
+                return alert("Avval Bot Token va Telegram Chat ID ni kiriting!");
+            }
+
+            const result = await sendTelegramMessage(
+                "✅ Ulug'bek Academy — Test xabar!\nTelegram bot muvaffaqiyatli ulandi. Endi ro'yxatdan o'tgan o'quvchilar shu yerga avtomatik keladi."
+            );
+
+            if (result.ok) {
+                notify("Test xabar Telegramga yuborildi!");
+            } else {
+                alert("Telegramga yuborilmadi: " + result.reason + "\nBotingizga /start bosilganini va Token/Chat ID to'g'riligini tekshiring.");
+            }
         }
 
         function formatMediaUrl(url) {
@@ -1546,9 +1588,11 @@
         }
 
         function syncAdminInputs() {
-            document.getElementById('ct-tel').value = db.contacts.tel;
-            document.getElementById('ct-tg').value = db.contacts.tg;
-            document.getElementById('ct-ig').value = db.contacts.ig;
+            document.getElementById('ct-tel').value = db.contacts.tel || '';
+            document.getElementById('ct-tg').value = db.contacts.tg || '';
+            document.getElementById('ct-ig').value = db.contacts.ig || '';
+            document.getElementById('tg-bot-token').value = db.tgBot?.token || '';
+            document.getElementById('tg-chat-id').value = db.tgBot?.chatId || '';
         }
 
         function toggleResFields() {
@@ -1758,20 +1802,49 @@
 
         async function submitApplication(e) {
             e.preventDefault();
+            const btn = document.getElementById('reg-submit-btn');
             const name = document.getElementById('reg-name').value.trim();
             const phone = document.getElementById('reg-phone').value.trim();
             const course = document.getElementById('reg-course').value;
             const day = document.getElementById('reg-day').value;
-            db.applications.unshift({ name, phone, course, day });
-            await saveDB();
-            document.getElementById('reg-form').reset();
-            populateCourseDays();
-            notify("Arizangiz yuborildi!");
+
+            btn.disabled = true;
+            try {
+                const appItem = { name, phone, course, day, createdAt: new Date().toLocaleString('uz-UZ') };
+                db.applications.unshift(appItem);
+                await saveDB();
+
+                const tgText =
+                    `🎓 Yangi o'quvchi arizasi — Ulug'bek Academy\n\n` +
+                    `👤 Ism-familiya: ${name}\n` +
+                    `📞 Telefon: ${phone}\n` +
+                    `📚 Kurs: ${course}\n` +
+                    `🗓 Dars kuni/vaqti: ${day}`;
+
+                const tgResult = await sendTelegramMessage(tgText);
+
+                document.getElementById('reg-form').reset();
+                populateCourseDays();
+
+                if (tgResult.ok) {
+                    notify("Arizangiz yuborildi va Telegramga bordi!");
+                } else {
+                    notify("Arizangiz saqlandi!");
+                }
+            } finally {
+                btn.disabled = false;
+            }
         }
 
         async function delApp(idx) {
             db.applications.splice(idx, 1);
             await saveDB();
+        }
+
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js').catch(() => {});
+            });
         }
 
         loadDB();
