@@ -56,8 +56,7 @@
         .admin-tab,
         .nav-btn,
         .viewer-close,
-        .play-overlay-btn,
-        .install-mini-btn {
+        .play-overlay-btn {
             position: relative;
             overflow: hidden;
             transition:
@@ -71,8 +70,7 @@
         .btn::after,
         .admin-btn::after,
         .admin-tab::after,
-        .viewer-close::after,
-        .install-mini-btn::after {
+        .viewer-close::after {
             content: "";
             position: absolute;
             top: 0;
@@ -93,8 +91,7 @@
         .btn:hover::after,
         .admin-btn:hover::after,
         .admin-tab:hover::after,
-        .viewer-close:hover::after,
-        .install-mini-btn:hover::after {
+        .viewer-close:hover::after {
             left: 135%;
         }
 
@@ -156,32 +153,6 @@
             font-weight: 500;
         }
 
-        .header-actions {
-            display: flex;
-            align-items: center;
-            gap: 7px;
-            flex-shrink: 0;
-        }
-
-        .install-mini-btn {
-            background: rgba(4, 120, 87, 0.9);
-            border: 1px solid rgba(255, 255, 255, 0.24);
-            color: #FFFFFF;
-            padding: 8px 11px;
-            border-radius: 11px;
-            font-size: 0.74rem;
-            font-weight: 700;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-        }
-
-        .install-mini-btn:hover {
-            transform: translateY(-1.5px);
-            background: #059669;
-        }
-
         .admin-btn {
             background: rgba(255, 255, 255, 0.12);
             border: 1px solid rgba(255, 255, 255, 0.22);
@@ -194,6 +165,7 @@
             display: inline-flex;
             align-items: center;
             gap: 6px;
+            flex-shrink: 0;
         }
 
         .admin-btn:hover {
@@ -204,58 +176,6 @@
         }
 
         .admin-btn:active { transform: translateY(0) scale(0.95); }
-
-        .install-banner {
-            background: linear-gradient(125deg, #102A43 0%, #1E40AF 100%);
-            color: #FFFFFF;
-            border-radius: 16px;
-            padding: 13px 15px;
-            margin-bottom: 16px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            box-shadow: var(--shadow-md);
-        }
-
-        .install-banner-left {
-            display: flex;
-            align-items: center;
-            gap: 11px;
-            min-width: 0;
-        }
-
-        .cap-badge {
-            width: 44px;
-            height: 44px;
-            border-radius: 13px;
-            background: rgba(255, 255, 255, 0.14);
-            border: 1px solid rgba(255, 255, 255, 0.25);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-        }
-
-        .install-banner-title { font-size: 0.9rem; font-weight: 800; line-height: 1.2; }
-        .install-banner-sub { font-size: 0.73rem; color: rgba(255, 255, 255, 0.82); margin-top: 2px; }
-
-        .install-action-btn {
-            background: #FFFFFF;
-            color: var(--navy);
-            border: none;
-            padding: 9px 13px;
-            border-radius: 11px;
-            font-size: 0.78rem;
-            font-weight: 800;
-            cursor: pointer;
-            white-space: nowrap;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .install-action-btn:hover { transform: translateY(-1.5px); box-shadow: 0 6px 14px rgba(0, 0, 0, 0.22); }
 
         .container { max-width: 680px; margin: 0 auto; padding: 18px 16px; }
         .page { display: none; animation: fadeUp 0.25s ease; }
@@ -822,39 +742,14 @@
                 <div class="brand-sub">Shaxsiy o'qituvchi ilovasi</div>
             </div>
         </div>
-        <div class="header-actions">
-            <button class="install-mini-btn" onclick="triggerInstall()" title="Telefonga o'rnatish">
-                <i class="fa-solid fa-download"></i> O'rnatish
-            </button>
-            <button class="admin-btn" onclick="openAdmin()">
-                <i class="fa-solid fa-lock"></i> Admin
-            </button>
-        </div>
+        <button class="admin-btn" onclick="openAdmin()">
+            <i class="fa-solid fa-lock"></i> Admin
+        </button>
     </header>
 
     <div class="container">
         <!-- 1. BOSH SAHIFA -->
         <div id="page-home" class="page active">
-            <div class="install-banner">
-                <div class="install-banner-left">
-                    <div class="cap-badge" aria-hidden="true">
-                        <svg viewBox="0 0 64 64" width="28" height="28" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <polygon points="32,12 56,23 32,34 8,23" fill="#FFFFFF"/>
-                            <path d="M18 29V41C18 45.2 24.3 49 32 49C39.7 49 46 45.2 46 41V29L32 35.5L18 29Z" fill="#E2E8F0"/>
-                            <line x1="52" y1="24.5" x2="52" y2="39" stroke="#FBBF24" stroke-width="2.6" stroke-linecap="round"/>
-                            <circle cx="52" cy="41.5" r="3.2" fill="#FBBF24"/>
-                        </svg>
-                    </div>
-                    <div>
-                        <div class="install-banner-title">Ulug'bek Academy ilovasini o'rnating</div>
-                        <div class="install-banner-sub">Telefoningiz ekranida talaba kepkasi belgisi bilan chiqadi</div>
-                    </div>
-                </div>
-                <button class="install-action-btn" onclick="triggerInstall()">
-                    <i class="fa-solid fa-mobile-screen-button"></i> Yuklab olish
-                </button>
-            </div>
-
             <div class="hero-heading">
                 <h2>Nega aynan Ulug'bek Academy?</h2>
                 <p>O'qituvchi bilan yuzma-yuz va amaliy yondashuv hamda o'quvchilarning real natijalari</p>
@@ -1161,7 +1056,7 @@
     </nav>
 
     <script>
-        /* Talaba kepkasi (grad cap) ikonka va PWA manifest */
+        /* Talaba kepkasi (grad cap) ikonka va PWA data-manifest */
         const capSvgMarkup = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" width="192" height="192">
             <rect width="192" height="192" rx="44" fill="#102A43"/>
             <polygon points="96,38 164,69 96,100 28,69" fill="#FFFFFF"/>
@@ -1184,10 +1079,13 @@
             document.head.appendChild(appleIcon);
 
             const manifestObj = {
+                id: "ulugbek-academy-app",
                 name: "Ulug'bek Academy",
                 short_name: "Ulug'bek Academy",
                 start_url: "./",
+                scope: "./",
                 display: "standalone",
+                orientation: "portrait",
                 background_color: "#102A43",
                 theme_color: "#102A43",
                 icons: [
@@ -1195,33 +1093,21 @@
                     { src: capIconDataUrl, sizes: "512x512", type: "image/svg+xml", purpose: "any" }
                 ]
             };
-            const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
             const manifestLink = document.createElement('link');
             manifestLink.rel = 'manifest';
-            manifestLink.href = URL.createObjectURL(manifestBlob);
+            manifestLink.href = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifestObj));
             document.head.appendChild(manifestLink);
         })();
 
-        let deferredInstallPrompt = null;
+        let autoPromptFired = false;
         window.addEventListener('beforeinstallprompt', (e) => {
             e.preventDefault();
-            deferredInstallPrompt = e;
+            if (autoPromptFired) return;
+            autoPromptFired = true;
+            setTimeout(() => {
+                try { e.prompt(); } catch (_) {}
+            }, 400);
         });
-
-        async function triggerInstall() {
-            if (deferredInstallPrompt) {
-                deferredInstallPrompt.prompt();
-                await deferredInstallPrompt.userChoice;
-                deferredInstallPrompt = null;
-                return;
-            }
-            const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
-            if (isIOS) {
-                alert("iPhone/iPad da ilovani ekranga qo'shish uchun Safari pastidagi 'Ulashish' (Share) tugmasini bosing va 'Add to Home Screen' ni tanlang. Nomi: Ulug'bek Academy.");
-            } else {
-                alert("Brauzer menyusidan (⋮) 'Add to Home screen' yoki 'Install app' tugmasini bosing — telefoningizda 'Ulug'bek Academy' belgisi paydo bo'ladi.");
-            }
-        }
 
         /* FIREBASE REALTIME DATABASE — HAMMADA AVTOMATIK SINXRONLASH */
         const FIREBASE_DB_URL = 'https://ulugbek-academy-default-rtdb.europe-west1.firebasedatabase.app';
@@ -1338,15 +1224,12 @@
                         if (showToastOnUpdate) notify("Ma'lumotlar yangilandi");
                     }
                 } else {
-                    // Bulut hali bo'sh bo'lsa, boshlang'ich holatni yozib qo'yamiz
                     const localState = normalizeState(db);
                     localState.updatedAt = Date.now();
                     await pushCloudState(localState);
                     lastKnownSignature = JSON.stringify(localState);
                 }
-            } catch (_) {
-                // Offline bo'lsa lokal ma'lumot bilan ishlash davom etadi
-            }
+            } catch (_) {}
         }
 
         async function loadDB() {
@@ -1370,7 +1253,6 @@
 
             await syncFromCloud(false);
 
-            // Har 3 soniyada bulutdagi o'zgarishlarni tekshirib, hammada avtomatik yangilash
             setInterval(() => {
                 if (!document.hidden) syncFromCloud(true);
             }, 3000);
