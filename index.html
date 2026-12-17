@@ -682,6 +682,22 @@
 
         .viewer-title { font-size: 0.9rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
+        .viewer-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
+        .viewer-ext-link {
+            color: #93C5FD;
+            text-decoration: none;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 6px 9px;
+            border-radius: 8px;
+            background: rgba(59, 130, 246, 0.16);
+            border: 1px solid rgba(147, 197, 253, 0.25);
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
         .viewer-close {
             background: rgba(255, 255, 255, 0.12);
             border: 1px solid rgba(255, 255, 255, 0.18);
@@ -782,12 +798,12 @@
                     <p>O'quvchilar natijalari, videolar va guruh rasmlari</p>
                 </div>
 
-                <!-- 1) Natija videolari -->
+                <!-- 1) Natija videosi -->
                 <div id="videos-section" style="display: none;">
                     <div class="sub-block-header">
                         <div class="sub-block-left">
                             <i class="fa-solid fa-video" style="color: var(--primary);"></i>
-                            <span>Natija videolari</span>
+                            <span>Natija videosi</span>
                             <span class="pill" id="video-count-pill">0 ta</span>
                         </div>
                         <span class="swipe-hint">Chapga suring →</span>
@@ -819,10 +835,10 @@
             <div id="courses-list"></div>
         </div>
 
-        <!-- 3. DARS JARAYONLARI -->
+        <!-- 3. DARS JARAYONIDAN VIDEOLAR -->
         <div id="page-lessons" class="page">
             <div class="hero-heading">
-                <h2>Dars jarayonlari</h2>
+                <h2>Dars jarayonidan videolar</h2>
                 <p>Dars jarayonidan videolar — bosing va ilova ichida katta ekranda ko'ring</p>
             </div>
             <div id="lessons-list" class="lessons-stack"></div>
@@ -887,46 +903,46 @@
 
             <div id="admin-panel" style="display: none;">
                 <div class="admin-tabs">
-                    <button class="admin-tab active" onclick="switchTab('t-results', this)">Natijalar</button>
+                    <button class="admin-tab active" onclick="switchTab('t-results', this)">Natija videosi</button>
+                    <button class="admin-tab" onclick="switchTab('t-lessons', this)">Dars jarayonidan videolar</button>
                     <button class="admin-tab" onclick="switchTab('t-courses', this)">Kurslar</button>
-                    <button class="admin-tab" onclick="switchTab('t-lessons', this)">Dars videolari</button>
                     <button class="admin-tab" onclick="switchTab('t-apps', this)">Arizalar (<span id="apps-badge">0</span>)</button>
                     <button class="admin-tab" onclick="switchTab('t-tgbot', this)">TG Bot</button>
                     <button class="admin-tab" onclick="switchTab('t-contact', this)">Aloqa</button>
                     <button class="admin-tab" onclick="switchTab('t-pass', this)">Parol</button>
                 </div>
 
-                <!-- Tab 1: Natijalar -->
+                <!-- Tab 1: Natija videosi va boshqa natijalar -->
                 <div id="t-results" class="admin-section active card">
-                    <h3 style="margin-bottom: 12px; font-size: 1rem;">Sertifikat, Rasm yoki Video qo'shish</h3>
+                    <h3 style="margin-bottom: 12px; font-size: 1rem;">Natija videosi va boshqa natijalarni yuklash</h3>
                     <div class="form-group">
-                        <label>Turi</label>
+                        <label>Nimani yuklamoqchisiz? (Adashmaslik uchun aniq tanlang)</label>
                         <select id="res-type" class="form-control" onchange="toggleResFields()">
+                            <option value="video-url">Natija videosi — Havola (YouTube / Instagram / boshqa link)</option>
+                            <option value="video-file">Natija videosi — Telefon yoki Kompyuterdan fayl</option>
                             <option value="cert">Sertifikat rasmi (Aylanma chiziqda chiqadi)</option>
                             <option value="group">O'qituvchi va guruh rasmi (Videolardan keyin chiqadi)</option>
-                            <option value="video-url">Natija video havola (YouTube / Instagram / MP4)</option>
-                            <option value="video-file">Natija video fayl (Kompyuter / Telefondan)</option>
                         </select>
                     </div>
                     <div class="form-group">
                         <label>Sarlavha / Izoh</label>
-                        <input type="text" id="res-title" class="form-control" placeholder="Masalan: B2 Natija yoki O'quvchi fikri">
+                        <input type="text" id="res-title" class="form-control" placeholder="Masalan: O'quvchi IELTS 7.5 natijasi">
                     </div>
-                    <div class="form-group" id="res-img-box">
+                    <div class="form-group" id="res-img-box" style="display:none;">
                         <label>Rasm fayllari (1 ta yoki ko'p rasm tanlash mumkin)</label>
                         <input type="file" id="res-img-file" class="form-control" accept="image/*" multiple>
                     </div>
-                    <div class="form-group" id="res-url-box" style="display:none;">
-                        <label>YouTube, Instagram yoki MP4 havolasi</label>
+                    <div class="form-group" id="res-url-box">
+                        <label>Natija videosi havolasi (YouTube, Instagram yoki boshqa link)</label>
                         <input type="text" id="res-url-input" class="form-control" placeholder="https://www.instagram.com/reel/... yoki https://youtu.be/...">
-                        <p class="hint-note">Havola ilova ichidagi oynada ochiladi. Eng ishonchlisi — YouTube yoki ochiq Instagram havola.</p>
+                        <p class="hint-note">Har qanday video havola shu ilova ichida ochiladi (ochilmasa ichki oynada tashqi havola tugmasi ham chiqadi).</p>
                     </div>
                     <div class="form-group" id="res-vid-box" style="display:none;">
-                        <label>Video fayllar (Kompyuter / Telefondan, tavsiya etilgan hajm: 12 MB gacha)</label>
+                        <label>Natija video fayli (Telefon / Kompyuterdan, 25 MB gacha)</label>
                         <input type="file" id="res-vid-file" class="form-control" accept="video/*" multiple>
-                        <p class="hint-note">Katta videolarni qisqartirib yoki havola (YouTube/Instagram) orqali qo'shsangiz tez va xatosiz yuklanadi.</p>
+                        <p class="hint-note">Telefon yoki kompyuterdan video fayl tanlang (25 MB gacha).</p>
                     </div>
-                    <button type="button" id="add-res-btn" class="btn btn-success" onclick="addResult()"><i class="fa-solid fa-plus"></i> Joylashtirish</button>
+                    <button type="button" id="add-res-btn" class="btn btn-success" onclick="addResult()"><i class="fa-solid fa-plus"></i> Natijani joylashtirish</button>
 
                     <div id="edit-result-box" class="edit-box" style="display:none;">
                         <h4 style="font-size:0.9rem; margin-bottom:8px;">Elementni o'zgartirish (tahrirlash)</h4>
@@ -949,7 +965,36 @@
                     <div id="adm-results"></div>
                 </div>
 
-                <!-- Tab 2: Kurslar -->
+                <!-- Tab 2: Dars jarayonidan videolar -->
+                <div id="t-lessons" class="admin-section card">
+                    <h3 style="margin-bottom: 12px; font-size: 1rem;">Dars jarayonidan videolar yuklash</h3>
+                    <div class="form-group">
+                        <label>Dars jarayonidan videoni qanday yuklaysiz?</label>
+                        <select id="les-mode" class="form-control" onchange="toggleLesFields()">
+                            <option value="url">Dars videosi — Havola (YouTube / Instagram / boshqa link)</option>
+                            <option value="file">Dars videosi — Telefon yoki Kompyuterdan fayl</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Dars jarayoni videosi sarlavhasi</label>
+                        <input type="text" id="les-title" class="form-control" placeholder="Masalan: Speaking amaliy darsi">
+                    </div>
+                    <div class="form-group" id="les-url-box">
+                        <label>Dars videosi havolasi (YouTube, Instagram yoki boshqa link)</label>
+                        <input type="text" id="les-url-input" class="form-control" placeholder="https://www.instagram.com/reel/... yoki https://youtu.be/...">
+                        <p class="hint-note">Har qanday video havola shu ilova ichida ochiladi.</p>
+                    </div>
+                    <div class="form-group" id="les-file-box" style="display:none;">
+                        <label>Dars video fayli (Telefon / Kompyuterdan, 25 MB gacha)</label>
+                        <input type="file" id="les-file-input" class="form-control" accept="video/*" multiple>
+                        <p class="hint-note">Telefon yoki kompyuterdan dars videosini tanlang (25 MB gacha).</p>
+                    </div>
+                    <button type="button" id="add-les-btn" class="btn btn-success" onclick="addLesson()"><i class="fa-solid fa-upload"></i> Dars videosini qo'shish</button>
+                    <hr style="margin: 16px 0; border: 0; border-top: 1px solid var(--border);">
+                    <div id="adm-lessons"></div>
+                </div>
+
+                <!-- Tab 3: Kurslar -->
                 <div id="t-courses" class="admin-section card">
                     <h3 style="margin-bottom: 12px; font-size: 1rem;">Kurs narxi va dars kunlarini qo'shish</h3>
                     <div class="form-group">
@@ -967,34 +1012,6 @@
                     <button type="button" class="btn btn-success" onclick="addCourse()"><i class="fa-solid fa-plus"></i> Kursni saqlash</button>
                     <hr style="margin: 16px 0; border: 0; border-top: 1px solid var(--border);">
                     <div id="adm-courses"></div>
-                </div>
-
-                <!-- Tab 3: Dars videolari -->
-                <div id="t-lessons" class="admin-section card">
-                    <h3 style="margin-bottom: 12px; font-size: 1rem;">Dars jarayonidan video yuklash</h3>
-                    <div class="form-group">
-                        <label>Yuklash usuli</label>
-                        <select id="les-mode" class="form-control" onchange="toggleLesFields()">
-                            <option value="url">Havola (YouTube / Instagram / MP4)</option>
-                            <option value="file">Kompyuter / Telefondan video fayllar</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label>Dars videosi sarlavhasi</label>
-                        <input type="text" id="les-title" class="form-control" placeholder="Masalan: Speaking amaliy darsi">
-                    </div>
-                    <div class="form-group" id="les-url-box">
-                        <label>YouTube, Instagram yoki MP4 havolasi</label>
-                        <input type="text" id="les-url-input" class="form-control" placeholder="https://www.instagram.com/reel/... yoki https://youtu.be/...">
-                        <p class="hint-note">Havola ilova ichidagi oynada ochiladi.</p>
-                    </div>
-                    <div class="form-group" id="les-file-box" style="display:none;">
-                        <label>Video fayllarni tanlang (Kompyuter / Telefondan, tavsiya etilgan hajm: 12 MB gacha)</label>
-                        <input type="file" id="les-file-input" class="form-control" accept="video/*" multiple>
-                    </div>
-                    <button type="button" id="add-les-btn" class="btn btn-success" onclick="addLesson()"><i class="fa-solid fa-upload"></i> Videoni qo'shish</button>
-                    <hr style="margin: 16px 0; border: 0; border-top: 1px solid var(--border);">
-                    <div id="adm-lessons"></div>
                 </div>
 
                 <!-- Tab 4: Arizalar -->
@@ -1067,9 +1084,14 @@
         <div class="viewer-box">
             <div class="viewer-top">
                 <div id="viewerTitle" class="viewer-title">Media</div>
-                <button type="button" class="viewer-close" onclick="closeViewer()" aria-label="Yopish">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
+                <div class="viewer-actions">
+                    <a id="viewerExternalLink" href="#" target="_blank" rel="noopener noreferrer" class="viewer-ext-link" style="display:none;">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Havola
+                    </a>
+                    <button type="button" class="viewer-close" onclick="closeViewer()" aria-label="Yopish">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
             </div>
             <div id="viewerStage" class="viewer-stage"></div>
         </div>
@@ -1112,7 +1134,7 @@
         const DB_NAME = 'UlugbekAcademyUnlimitedDB';
         const STORE_NAME = 'appStateStore';
         const META_KEY = 'ulugbekAcademy_meta_v1';
-        const MAX_VIDEO_FILE_BYTES = 12 * 1024 * 1024; // 12 MB gacha video fayl
+        const MAX_VIDEO_FILE_BYTES = 25 * 1024 * 1024; // 25 MB gacha video fayl
 
         const initialDB = {
             updatedAt: 0,
@@ -1190,10 +1212,11 @@
         }
 
         async function pushCloudState(stateObj) {
+            const payload = JSON.stringify(stateObj);
             const res = await fetch(CLOUD_NODE_URL, {
                 method: 'PUT',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(stateObj)
+                body: payload
             });
             if (!res.ok) {
                 const errText = await res.text().catch(() => '');
@@ -1267,7 +1290,7 @@
             } catch (err) {
                 db = prevState;
                 render();
-                alert("Bazaga saqlashda xatolik: " + (err.message || "Video hajmi katta yoki internet uzilgan bo'lishi mumkin."));
+                alert("Saqlashda xatolik: " + (err.message || "Video hajmi katta yoki internet uzilgan bo'lishi mumkin."));
                 return false;
             }
         }
@@ -1333,10 +1356,15 @@
             }
         }
 
+        function normalizeUrl(rawUrl) {
+            const trimmed = (rawUrl || '').trim();
+            if (!trimmed) return '';
+            return /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
+        }
+
         function formatMediaUrl(url) {
-            const raw = (url || '').trim();
-            if (!raw) return '';
-            const u = /^https?:\/\//i.test(raw) ? raw : `https://${raw}`;
+            const u = normalizeUrl(url);
+            if (!u) return '';
 
             const ytWatch = u.match(/[?&]v=([a-zA-Z0-9_-]{6,})/);
             if (ytWatch) return `https://www.youtube.com/embed/${ytWatch[1]}`;
@@ -1353,22 +1381,26 @@
             const igMatch = u.match(/instagram\.com\/(?:reel|reels|p|tv)\/([a-zA-Z0-9_-]+)/i);
             if (igMatch) return `https://www.instagram.com/p/${igMatch[1]}/embed/`;
 
+            const gDriveMatch = u.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/i);
+            if (gDriveMatch) return `https://drive.google.com/file/d/${gDriveMatch[1]}/preview`;
+
             return u;
         }
 
-        function isEmbedLink(src) {
-            return src.includes('youtube.com/embed') || src.includes('instagram.com/');
+        function isDirectVideoFileSrc(src) {
+            return src.startsWith('data:video/') || /\.(mp4|webm|ogg|mov|m4v)(\?|#|$)/i.test(src);
         }
 
         function buildVideoThumb(src, title) {
-            if (!isEmbedLink(src)) {
+            if (isDirectVideoFileSrc(src)) {
                 return `
                     <video src="${src}#t=0.5" preload="metadata" playsinline muted></video>
                     <div class="play-overlay-btn"><i class="fa-solid fa-play"></i></div>`;
             }
             const isInsta = src.includes('instagram.com/');
-            const platformLabel = isInsta ? 'Instagram Video' : 'YouTube Video';
-            const platformIcon = isInsta ? 'fa-brands fa-instagram' : 'fa-brands fa-youtube';
+            const isYt = src.includes('youtube.com/');
+            const platformLabel = isInsta ? 'Instagram Video' : (isYt ? 'YouTube Video' : 'Video Havola');
+            const platformIcon = isInsta ? 'fa-brands fa-instagram' : (isYt ? 'fa-brands fa-youtube' : 'fa-solid fa-circle-play');
             return `
                 <div class="link-thumb-placeholder">
                     <i class="${platformIcon}" style="font-size: 2rem;"></i>
@@ -1377,21 +1409,32 @@
                 <div class="play-overlay-btn"><i class="fa-solid fa-play"></i></div>`;
         }
 
-        function openInAppViewer(kind, encodedSrc, title) {
+        function openInAppViewer(kind, encodedSrc, title, encodedRawUrl = '') {
             const src = decodeURIComponent(encodedSrc);
+            const rawUrl = encodedRawUrl ? decodeURIComponent(encodedRawUrl) : '';
             const modal = document.getElementById('mediaViewer');
             const titleEl = document.getElementById('viewerTitle');
             const stageEl = document.getElementById('viewerStage');
+            const extLink = document.getElementById('viewerExternalLink');
+
             titleEl.textContent = title || 'Media';
+
+            const externalTarget = rawUrl || (!src.startsWith('data:') ? src : '');
+            if (externalTarget) {
+                extLink.href = externalTarget;
+                extLink.style.display = 'inline-flex';
+            } else {
+                extLink.style.display = 'none';
+            }
 
             if (kind === 'image') {
                 stageEl.innerHTML = `<img src="${src}" alt="${title}">`;
-            } else if (isEmbedLink(src)) {
+            } else if (isDirectVideoFileSrc(src)) {
+                stageEl.innerHTML = `<video src="${src}" controls autoplay playsinline></video>`;
+            } else {
                 const sep = src.includes('?') ? '&' : '?';
                 const autoSrc = src.includes('youtube.com/embed') ? `${src}${sep}autoplay=1&rel=0` : src;
                 stageEl.innerHTML = `<iframe src="${autoSrc}" title="${title}" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe>`;
-            } else {
-                stageEl.innerHTML = `<video src="${src}" controls autoplay playsinline></video>`;
             }
             modal.classList.add('open');
         }
@@ -1423,6 +1466,8 @@
                 document.getElementById('admin-login').style.display = 'none';
                 document.getElementById('admin-panel').style.display = 'block';
                 syncAdminInputs();
+                toggleResFields();
+                toggleLesFields();
                 notify("Admin panel ochildi");
             } else {
                 alert("Parol noto'g'ri!");
@@ -1493,7 +1538,7 @@
                 videosSection.style.display = 'block';
                 vidPill.textContent = `${videos.length} ta`;
                 resVid.innerHTML = videos.map(v => `
-                    <div class="video-result-card" onclick="openInAppViewer('video', '${encodeURIComponent(v.src)}', '${v.title.replace(/'/g, "\\'")}')">
+                    <div class="video-result-card" onclick="openInAppViewer('video', '${encodeURIComponent(v.src)}', '${v.title.replace(/'/g, "\\'")}', '${encodeURIComponent(v.rawUrl || '')}')">
                         <div class="media-thumb-box">
                             ${buildVideoThumb(v.src, v.title)}
                         </div>
@@ -1519,7 +1564,7 @@
 
             db.results.forEach(item => {
                 const tagText = item.type === 'video'
-                    ? 'Natija video'
+                    ? 'Natija videosi'
                     : item.type === 'group'
                         ? "O'qituvchi + Guruh"
                         : 'Sertifikat';
@@ -1566,7 +1611,7 @@
 
             if (db.lessons.length > 0) {
                 lessonsList.innerHTML = db.lessons.map(l => `
-                    <div class="lesson-big-card" onclick="openInAppViewer('video', '${encodeURIComponent(l.src)}', '${l.title.replace(/'/g, "\\'")}')">
+                    <div class="lesson-big-card" onclick="openInAppViewer('video', '${encodeURIComponent(l.src)}', '${l.title.replace(/'/g, "\\'")}', '${encodeURIComponent(l.rawUrl || '')}')">
                         <div class="lesson-big-thumb">
                             ${buildVideoThumb(l.src, l.title)}
                         </div>
@@ -1580,7 +1625,7 @@
             db.lessons.forEach(l => {
                 admLessons.innerHTML += `
                     <div class="list-row">
-                        <b>${l.title}</b>
+                        <div><span class="mini-tag">Dars videosi</span><br><b>${l.title}</b></div>
                         <button type="button" class="btn btn-danger" onclick="delLesson(${l.id})"><i class="fa-solid fa-trash"></i></button>
                     </div>`;
             });
@@ -1646,7 +1691,7 @@
                 const f = files[i];
                 if (f.size > MAX_VIDEO_FILE_BYTES) {
                     const mb = (f.size / (1024 * 1024)).toFixed(1);
-                    alert(`"${f.name}" hajmi ${mb} MB. Fayl orqali 12 MB gacha video yuklash mumkin. Kattaroq videoni YouTube yoki Instagram havolasi bilan qo'shing.`);
+                    alert(`"${f.name}" hajmi ${mb} MB. Telefon/kompyuterdan fayl orqali 25 MB gacha video yuklash mumkin. Kattaroq videoni YouTube yoki Instagram havolasi bilan qo'shing.`);
                     continue;
                 }
                 const dataUrl = await readFileAsDataURL(f);
@@ -1657,7 +1702,8 @@
                 added.push({
                     id: Date.now() + i + Math.floor(Math.random() * 1000),
                     title: label,
-                    src: dataUrl
+                    src: dataUrl,
+                    rawUrl: ''
                 });
             }
             return added;
@@ -1696,16 +1742,16 @@
                         notify(`${items.length} ta rasm qo'shildi`);
                     }
                 } else if (type === 'video-url') {
-                    const rawUrl = document.getElementById('res-url-input').value.trim();
+                    const rawUrl = normalizeUrl(document.getElementById('res-url-input').value);
                     const src = formatMediaUrl(rawUrl);
-                    if (!src) return alert("Video havolasini kiriting!");
+                    if (!src) return alert("Natija videosi havolasini kiriting!");
                     const title = baseTitle || "Natija videosi";
-                    db.results.unshift({ id: Date.now(), type: 'video', title, src });
+                    db.results.unshift({ id: Date.now(), type: 'video', title, src, rawUrl });
                     const ok = await saveDB();
                     if (ok) {
                         document.getElementById('res-title').value = '';
                         document.getElementById('res-url-input').value = '';
-                        notify("Natija video havolasi qo'shildi");
+                        notify("Natija videosi havolasi qo'shildi");
                     }
                 } else {
                     const files = Array.from(document.getElementById('res-vid-file').files || []);
@@ -1794,16 +1840,16 @@
             btn.disabled = true;
             try {
                 if (mode === 'url') {
-                    const rawUrl = document.getElementById('les-url-input').value.trim();
+                    const rawUrl = normalizeUrl(document.getElementById('les-url-input').value);
                     const src = formatMediaUrl(rawUrl);
-                    if (!src) return alert("Video havolasini kiriting!");
+                    if (!src) return alert("Dars videosi havolasini kiriting!");
                     const title = baseTitle || "Dars jarayoni videosi";
-                    db.lessons.unshift({ id: Date.now(), title, src });
+                    db.lessons.unshift({ id: Date.now(), title, src, rawUrl });
                     const ok = await saveDB();
                     if (ok) {
                         document.getElementById('les-title').value = '';
                         document.getElementById('les-url-input').value = '';
-                        notify("Dars videosi qo'shildi");
+                        notify("Dars jarayonidan video qo'shildi");
                     }
                 } else {
                     const files = Array.from(document.getElementById('les-file-input').files || []);
