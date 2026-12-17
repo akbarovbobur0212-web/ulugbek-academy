@@ -919,7 +919,7 @@
                         <label>Nimani yuklamoqchisiz? (Adashmaslik uchun aniq tanlang)</label>
                         <select id="res-type" class="form-control" onchange="toggleResFields()">
                             <option value="video-url">Natija videosi — Havola (YouTube / Instagram / boshqa link)</option>
-                            <option value="video-file">Natija videosi — Telefon yoki Kompyuterdan fayl</option>
+                            <option value="video-file">Natija videosi — Telefon yoki Kompyuterdan fayl (100 MB gacha)</option>
                             <option value="cert">Sertifikat rasmi (Aylanma chiziqda chiqadi)</option>
                             <option value="group">O'qituvchi va guruh rasmi (Videolardan keyin chiqadi)</option>
                         </select>
@@ -938,9 +938,9 @@
                         <p class="hint-note">Har qanday video havola shu ilova ichida ochiladi (ochilmasa ichki oynada tashqi havola tugmasi ham chiqadi).</p>
                     </div>
                     <div class="form-group" id="res-vid-box" style="display:none;">
-                        <label>Natija video fayli (Telefon / Kompyuterdan, 25 MB gacha)</label>
+                        <label>Natija video fayli (Telefon / Kompyuterdan, 100 MB gacha)</label>
                         <input type="file" id="res-vid-file" class="form-control" accept="video/*" multiple>
-                        <p class="hint-note">Telefon yoki kompyuterdan video fayl tanlang (25 MB gacha).</p>
+                        <p class="hint-note">Telefon yoki kompyuterdan 100 MB gacha video fayl yuklash mumkin.</p>
                     </div>
                     <button type="button" id="add-res-btn" class="btn btn-success" onclick="addResult()"><i class="fa-solid fa-plus"></i> Natijani joylashtirish</button>
 
@@ -972,7 +972,7 @@
                         <label>Dars jarayonidan videoni qanday yuklaysiz?</label>
                         <select id="les-mode" class="form-control" onchange="toggleLesFields()">
                             <option value="url">Dars videosi — Havola (YouTube / Instagram / boshqa link)</option>
-                            <option value="file">Dars videosi — Telefon yoki Kompyuterdan fayl</option>
+                            <option value="file">Dars videosi — Telefon yoki Kompyuterdan fayl (100 MB gacha)</option>
                         </select>
                     </div>
                     <div class="form-group">
@@ -985,9 +985,9 @@
                         <p class="hint-note">Har qanday video havola shu ilova ichida ochiladi.</p>
                     </div>
                     <div class="form-group" id="les-file-box" style="display:none;">
-                        <label>Dars video fayli (Telefon / Kompyuterdan, 25 MB gacha)</label>
+                        <label>Dars video fayli (Telefon / Kompyuterdan, 100 MB gacha)</label>
                         <input type="file" id="les-file-input" class="form-control" accept="video/*" multiple>
-                        <p class="hint-note">Telefon yoki kompyuterdan dars videosini tanlang (25 MB gacha).</p>
+                        <p class="hint-note">Telefon yoki kompyuterdan 100 MB gacha dars videosi yuklash mumkin.</p>
                     </div>
                     <button type="button" id="add-les-btn" class="btn btn-success" onclick="addLesson()"><i class="fa-solid fa-upload"></i> Dars videosini qo'shish</button>
                     <hr style="margin: 16px 0; border: 0; border-top: 1px solid var(--border);">
@@ -1134,7 +1134,7 @@
         const DB_NAME = 'UlugbekAcademyUnlimitedDB';
         const STORE_NAME = 'appStateStore';
         const META_KEY = 'ulugbekAcademy_meta_v1';
-        const MAX_VIDEO_FILE_BYTES = 25 * 1024 * 1024; // 25 MB gacha video fayl
+        const MAX_VIDEO_FILE_BYTES = 100 * 1024 * 1024; // 100 MB gacha video fayl
 
         const initialDB = {
             updatedAt: 0,
@@ -1290,7 +1290,7 @@
             } catch (err) {
                 db = prevState;
                 render();
-                alert("Saqlashda xatolik: " + (err.message || "Video hajmi katta yoki internet uzilgan bo'lishi mumkin."));
+                alert("Saqlashda xatolik: " + (err.message || "Video hajmi juda katta yoki internet uzilgan bo'lishi mumkin."));
                 return false;
             }
         }
@@ -1691,7 +1691,7 @@
                 const f = files[i];
                 if (f.size > MAX_VIDEO_FILE_BYTES) {
                     const mb = (f.size / (1024 * 1024)).toFixed(1);
-                    alert(`"${f.name}" hajmi ${mb} MB. Telefon/kompyuterdan fayl orqali 25 MB gacha video yuklash mumkin. Kattaroq videoni YouTube yoki Instagram havolasi bilan qo'shing.`);
+                    alert(`"${f.name}" hajmi ${mb} MB. Telefon/kompyuterdan fayl orqali 100 MB gacha video yuklash mumkin.`);
                     continue;
                 }
                 const dataUrl = await readFileAsDataURL(f);
