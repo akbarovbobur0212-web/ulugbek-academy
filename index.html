@@ -1,0 +1,1898 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Ulug'bek Academy</title>
+    <meta name="application-name" content="Ulug'bek Academy">
+    <meta name="apple-mobile-web-app-title" content="Ulug'bek Academy">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#102A43">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #0F172A;
+            --navy: #102A43;
+            --primary: #1E40AF;
+            --primary-hover: #1D4ED8;
+            --emerald: #047857;
+            --bg-base: #F3F5F8;
+            --card: #FFFFFF;
+            --muted: #52606D;
+            --danger: #B91C1C;
+            --border: rgba(15, 23, 42, 0.09);
+            --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+            --shadow-md: 0 10px 26px rgba(15, 23, 42, 0.08);
+            --radius: 16px;
+            --btn-ease: cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-base);
+            background-image:
+                radial-gradient(at 12% 8%, rgba(30, 64, 175, 0.08) 0px, transparent 48%),
+                radial-gradient(at 88% 18%, rgba(4, 120, 87, 0.06) 0px, transparent 45%),
+                radial-gradient(at 50% 85%, rgba(16, 42, 67, 0.05) 0px, transparent 52%);
+            background-attachment: fixed;
+            color: var(--ink);
+            padding-bottom: 94px;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        button,
+        .btn,
+        .admin-btn,
+        .admin-tab,
+        .nav-btn,
+        .viewer-close,
+        .play-overlay-btn,
+        .install-mini-btn {
+            position: relative;
+            overflow: hidden;
+            transition:
+                transform 0.22s var(--btn-ease),
+                box-shadow 0.24s var(--btn-ease),
+                background-color 0.2s var(--btn-ease),
+                border-color 0.2s var(--btn-ease),
+                color 0.2s var(--btn-ease);
+        }
+
+        .btn::after,
+        .admin-btn::after,
+        .admin-tab::after,
+        .viewer-close::after,
+        .install-mini-btn::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -115%;
+            width: 75%;
+            height: 100%;
+            background: linear-gradient(
+                115deg,
+                transparent 0%,
+                rgba(255, 255, 255, 0.24) 50%,
+                transparent 100%
+            );
+            transform: skewX(-18deg);
+            transition: left 0.52s var(--btn-ease);
+            pointer-events: none;
+        }
+
+        .btn:hover::after,
+        .admin-btn:hover::after,
+        .admin-tab:hover::after,
+        .viewer-close:hover::after,
+        .install-mini-btn:hover::after {
+            left: 135%;
+        }
+
+        button:focus-visible,
+        a:focus-visible {
+            outline: 2.5px solid rgba(30, 64, 175, 0.55);
+            outline-offset: 2px;
+        }
+
+        header {
+            background: rgba(16, 42, 67, 0.96);
+            backdrop-filter: blur(12px);
+            color: #FFFFFF;
+            padding: 13px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 6px 20px rgba(15, 23, 42, 0.12);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            min-width: 0;
+        }
+
+        .brand-logo {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: linear-gradient(145deg, #1E40AF 0%, #047857 100%);
+            border: 1.5px solid rgba(255, 255, 255, 0.28);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #FFFFFF;
+            flex-shrink: 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+        }
+
+        .brand-title {
+            font-size: 1.05rem;
+            font-weight: 800;
+            letter-spacing: -0.3px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .brand-sub {
+            font-size: 0.7rem;
+            color: rgba(241, 245, 249, 0.75);
+            font-weight: 500;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            flex-shrink: 0;
+        }
+
+        .install-mini-btn {
+            background: rgba(4, 120, 87, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            color: #FFFFFF;
+            padding: 8px 11px;
+            border-radius: 11px;
+            font-size: 0.74rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .install-mini-btn:hover {
+            transform: translateY(-1.5px);
+            background: #059669;
+        }
+
+        .admin-btn {
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            color: #FFFFFF;
+            padding: 8px 13px;
+            border-radius: 11px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .admin-btn:hover {
+            transform: translateY(-1.5px);
+            background: rgba(255, 255, 255, 0.2);
+            border-color: rgba(255, 255, 255, 0.36);
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
+        }
+
+        .admin-btn:active { transform: translateY(0) scale(0.95); }
+
+        .install-banner {
+            background: linear-gradient(125deg, #102A43 0%, #1E40AF 100%);
+            color: #FFFFFF;
+            border-radius: 16px;
+            padding: 13px 15px;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .install-banner-left {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            min-width: 0;
+        }
+
+        .cap-badge {
+            width: 44px;
+            height: 44px;
+            border-radius: 13px;
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .install-banner-title { font-size: 0.9rem; font-weight: 800; line-height: 1.2; }
+        .install-banner-sub { font-size: 0.73rem; color: rgba(255, 255, 255, 0.82); margin-top: 2px; }
+
+        .install-action-btn {
+            background: #FFFFFF;
+            color: var(--navy);
+            border: none;
+            padding: 9px 13px;
+            border-radius: 11px;
+            font-size: 0.78rem;
+            font-weight: 800;
+            cursor: pointer;
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .install-action-btn:hover { transform: translateY(-1.5px); box-shadow: 0 6px 14px rgba(0, 0, 0, 0.22); }
+
+        .container { max-width: 680px; margin: 0 auto; padding: 18px 16px; }
+        .page { display: none; animation: fadeUp 0.25s ease; }
+        .page.active { display: block; }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-heading { text-align: center; margin-bottom: 16px; padding: 6px 4px; }
+        .hero-heading h2 { font-size: 1.7rem; font-weight: 800; color: var(--ink); letter-spacing: -0.5px; line-height: 1.18; margin-bottom: 6px; }
+        .hero-heading p { font-size: 0.88rem; color: var(--muted); font-weight: 500; line-height: 1.45; }
+
+        .sub-block-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 11px; }
+        .sub-block-left { display: flex; align-items: center; gap: 8px; font-size: 0.96rem; font-weight: 800; color: var(--ink); }
+
+        .pill { font-size: 0.72rem; font-weight: 700; padding: 3px 9px; border-radius: 8px; background: rgba(30, 64, 175, 0.1); color: var(--primary); }
+        .pill-cert { background: rgba(4, 120, 87, 0.11); color: var(--emerald); }
+        .swipe-hint { font-size: 0.72rem; color: var(--muted); font-weight: 600; }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 16px;
+            margin-bottom: 14px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .cert-marquee-box {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 12px 0;
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
+            position: relative;
+            margin-bottom: 18px;
+        }
+
+        .cert-marquee-track {
+            display: flex;
+            gap: 12px;
+            width: max-content;
+            padding-left: 12px;
+            animation: scrollCerts 26s linear infinite;
+        }
+
+        .cert-marquee-box:hover .cert-marquee-track,
+        .cert-marquee-box:active .cert-marquee-track { animation-play-state: paused; }
+
+        @keyframes scrollCerts {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .cert-slide-item {
+            width: 156px;
+            flex-shrink: 0;
+            background: #F8FAFC;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.18s var(--btn-ease), box-shadow 0.18s var(--btn-ease);
+        }
+
+        .cert-slide-item:hover { transform: translateY(-2px); box-shadow: var(--shadow-sm); }
+        .cert-slide-item img { width: 100%; height: 120px; object-fit: cover; display: block; }
+        .cert-slide-caption { padding: 7px 8px; font-size: 0.76rem; font-weight: 700; color: var(--ink); text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+        .video-slider {
+            display: flex;
+            gap: 12px;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            padding-bottom: 8px;
+            margin-bottom: 18px;
+            scrollbar-width: thin;
+            scrollbar-color: #CBD5E1 transparent;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .video-slider::-webkit-scrollbar { height: 6px; }
+        .video-slider::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 999px; }
+
+        .video-result-card {
+            flex: 0 0 84%;
+            max-width: 340px;
+            scroll-snap-align: start;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            cursor: pointer;
+            transition: transform 0.18s var(--btn-ease), box-shadow 0.2s var(--btn-ease);
+        }
+
+        .video-result-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+
+        .media-thumb-box {
+            position: relative;
+            width: 100%;
+            height: 195px;
+            background: #0F172A;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .media-thumb-box video { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+
+        .link-thumb-placeholder {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(145deg, #0F172A 0%, #1E293B 100%);
+            color: #F8FAFC;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 14px;
+            text-align: center;
+        }
+
+        .link-thumb-placeholder span { font-size: 0.75rem; color: rgba(248, 250, 252, 0.78); font-weight: 600; }
+
+        .play-overlay-btn {
+            position: absolute;
+            width: 52px;
+            height: 52px;
+            border-radius: 999px;
+            background: rgba(15, 23, 42, 0.8);
+            border: 1.5px solid rgba(255, 255, 255, 0.36);
+            color: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+        }
+
+        .video-result-card:hover .play-overlay-btn,
+        .lesson-big-card:hover .play-overlay-btn { transform: scale(1.09); background: var(--primary); }
+
+        .video-result-title {
+            padding: 10px 12px;
+            font-size: 0.86rem;
+            font-weight: 700;
+            color: var(--ink);
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .video-result-title i { color: var(--primary); flex-shrink: 0; }
+
+        .group-photos-slider {
+            display: flex;
+            gap: 12px;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            padding-bottom: 8px;
+            margin-bottom: 18px;
+            scrollbar-width: thin;
+            scrollbar-color: #CBD5E1 transparent;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .group-photos-slider::-webkit-scrollbar { height: 6px; }
+        .group-photos-slider::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 999px; }
+
+        .group-photo-card {
+            flex: 0 0 78%;
+            max-width: 310px;
+            scroll-snap-align: start;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            cursor: pointer;
+            transition: transform 0.2s var(--btn-ease), box-shadow 0.22s var(--btn-ease);
+        }
+
+        .group-photo-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+        .group-photo-card img { width: 100%; height: 190px; object-fit: cover; display: block; }
+
+        .group-photo-caption {
+            padding: 10px 12px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--ink);
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .group-photo-caption i { color: var(--emerald); flex-shrink: 0; }
+
+        .lessons-stack { display: flex; flex-direction: column; gap: 16px; }
+
+        .lesson-big-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            cursor: pointer;
+            transition: transform 0.18s var(--btn-ease), box-shadow 0.18s var(--btn-ease);
+        }
+
+        .lesson-big-card:hover { transform: translateY(-2px); }
+
+        .lesson-big-thumb {
+            position: relative;
+            width: 100%;
+            height: 255px;
+            background: #0F172A;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @media (min-width: 540px) { .lesson-big-thumb { height: 310px; } }
+        .lesson-big-thumb video { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+
+        .lesson-big-body { padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+        .lesson-big-title { font-size: 1.02rem; font-weight: 800; color: var(--ink); line-height: 1.3; }
+
+        .lesson-open-badge {
+            background: rgba(30, 64, 175, 0.1);
+            color: var(--primary);
+            padding: 7px 12px;
+            border-radius: 10px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .lesson-big-card:hover .lesson-open-badge { background: var(--primary); color: #FFFFFF; }
+
+        .course-card { border-left: 4px solid var(--primary); }
+        .course-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 10px; }
+        .course-name { font-size: 1.05rem; font-weight: 800; color: var(--ink); }
+
+        .course-price {
+            background: rgba(4, 120, 87, 0.1);
+            color: var(--emerald);
+            padding: 5px 11px;
+            border-radius: 9px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .days-wrap { display: flex; flex-wrap: wrap; gap: 7px; }
+        .day-chip {
+            background: #F1F5F9;
+            border: 1px solid rgba(15, 23, 42, 0.06);
+            color: #1E293B;
+            padding: 6px 10px;
+            border-radius: 9px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .form-group { margin-bottom: 13px; }
+        .form-group label { display: block; font-size: 0.82rem; font-weight: 700; color: #334155; margin-bottom: 5px; }
+
+        .form-control {
+            width: 100%;
+            padding: 11px 13px;
+            border: 1.5px solid #CBD5E1;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            background: #F8FAFC;
+            color: var(--ink);
+            outline: none;
+            transition: border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+        }
+
+        .form-control:focus { border-color: var(--primary); background: #FFFFFF; box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.12); }
+
+        .btn {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid transparent;
+            border-radius: 12px;
+            font-size: 0.92rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(15, 23, 42, 0.14); }
+        .btn:active { transform: translateY(0) scale(0.97); }
+
+        .btn-primary { background-color: var(--primary); color: #FFFFFF; }
+        .btn-primary:hover { background-color: var(--primary-hover); }
+        .btn-success { background-color: var(--emerald); color: #FFFFFF; }
+        .btn-success:hover { background-color: #065F46; }
+
+        .btn-edit {
+            background-color: #EFF6FF;
+            border-color: #BFDBFE;
+            color: var(--primary);
+            width: auto;
+            padding: 8px 11px;
+            font-size: 0.8rem;
+            border-radius: 10px;
+        }
+
+        .btn-danger {
+            background-color: #FEF2F2;
+            border-color: #FECACA;
+            color: var(--danger);
+            width: auto;
+            padding: 8px 12px;
+            font-size: 0.8rem;
+            border-radius: 10px;
+        }
+
+        .contact-list { display: flex; flex-direction: column; gap: 10px; }
+
+        .contact-link {
+            position: relative;
+            overflow: hidden;
+            text-decoration: none;
+            color: #FFFFFF;
+            padding: 13px 16px;
+            border-radius: 13px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .contact-link:hover { transform: translateY(-2px); filter: brightness(1.04); }
+        .c-tel { background-color: #047857; }
+        .c-tg { background-color: #0369A1; }
+        .c-ig { background-color: #9D174D; }
+
+        nav.bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(12px);
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-around;
+            padding: 8px 6px 12px;
+            z-index: 100;
+            box-shadow: 0 -6px 20px rgba(15, 23, 42, 0.06);
+        }
+
+        .nav-btn {
+            background: none;
+            border: none;
+            color: var(--muted);
+            font-size: 0.68rem;
+            font-weight: 700;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            cursor: pointer;
+            width: 24%;
+            padding: 5px 4px;
+            border-radius: 11px;
+        }
+
+        .nav-btn i { font-size: 1.15rem; }
+        .nav-btn.active { color: var(--primary); background: rgba(30, 64, 175, 0.09); }
+
+        .admin-tabs {
+            display: flex;
+            gap: 7px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+            margin-bottom: 12px;
+            scrollbar-width: none;
+        }
+        .admin-tabs::-webkit-scrollbar { display: none; }
+
+        .admin-tab {
+            background: var(--card);
+            color: var(--muted);
+            border: 1px solid #CBD5E1;
+            padding: 8px 13px;
+            border-radius: 11px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            white-space: nowrap;
+            cursor: pointer;
+        }
+
+        .admin-tab.active { background: var(--navy); color: #FFFFFF; border-color: var(--navy); }
+        .admin-section { display: none; }
+        .admin-section.active { display: block; }
+
+        .list-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            padding: 11px 12px;
+            background: #F8FAFC;
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            margin-bottom: 8px;
+            font-size: 0.84rem;
+        }
+
+        .row-actions { display: flex; gap: 6px; flex-shrink: 0; }
+
+        .mini-tag {
+            display: inline-block;
+            font-size: 0.7rem;
+            font-weight: 700;
+            background: rgba(30, 64, 175, 0.1);
+            color: var(--primary);
+            padding: 2px 7px;
+            border-radius: 6px;
+            margin-bottom: 3px;
+        }
+
+        .edit-box {
+            background: #F1F5F9;
+            border: 1px solid #CBD5E1;
+            border-radius: 12px;
+            padding: 12px;
+            margin-top: 8px;
+            margin-bottom: 12px;
+        }
+
+        .hint-note { font-size: 0.74rem; color: var(--muted); margin-top: 4px; }
+
+        .viewer-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(10, 16, 28, 0.94);
+            backdrop-filter: blur(8px);
+            z-index: 1500;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+        }
+
+        .viewer-modal.open { display: flex; }
+
+        .viewer-box {
+            width: 100%;
+            max-width: 660px;
+            background: #111827;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 24px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .viewer-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 15px;
+            background: rgba(255, 255, 255, 0.04);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            color: #F8FAFC;
+        }
+
+        .viewer-title { font-size: 0.9rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+        .viewer-close {
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            color: #FFFFFF;
+            width: 34px;
+            height: 34px;
+            border-radius: 9px;
+            font-size: 1rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .viewer-close:hover { background: rgba(239, 68, 68, 0.88); }
+
+        .viewer-stage {
+            width: 100%;
+            max-height: 75vh;
+            background: #050811;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .viewer-stage img { width: 100%; max-height: 74vh; object-fit: contain; display: block; }
+        .viewer-stage video { width: 100%; max-height: 74vh; display: block; background: #000000; }
+        .viewer-stage iframe { width: 100%; height: 62vh; min-height: 320px; border: none; display: block; }
+
+        .toast {
+            display: none;
+            position: fixed;
+            top: 74px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--navy);
+            color: #FFFFFF;
+            padding: 10px 18px;
+            border-radius: 11px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            z-index: 2000;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.22);
+        }
+    </style>
+</head>
+<body>
+
+    <div id="toast" class="toast"></div>
+
+    <header>
+        <div class="brand">
+            <div class="brand-logo" aria-hidden="true">
+                <svg viewBox="0 0 64 64" width="24" height="24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <polygon points="32,12 56,23 32,34 8,23" fill="#FFFFFF"/>
+                    <path d="M18 29V41C18 45.2 24.3 49 32 49C39.7 49 46 45.2 46 41V29L32 35.5L18 29Z" fill="#E2E8F0"/>
+                    <line x1="52" y1="24.5" x2="52" y2="39" stroke="#FBBF24" stroke-width="2.6" stroke-linecap="round"/>
+                    <circle cx="52" cy="41.5" r="3.2" fill="#FBBF24"/>
+                </svg>
+            </div>
+            <div>
+                <div class="brand-title">Ulug'bek Academy</div>
+                <div class="brand-sub">Shaxsiy o'qituvchi ilovasi</div>
+            </div>
+        </div>
+        <div class="header-actions">
+            <button class="install-mini-btn" onclick="triggerInstall()" title="Telefonga o'rnatish">
+                <i class="fa-solid fa-download"></i> O'rnatish
+            </button>
+            <button class="admin-btn" onclick="openAdmin()">
+                <i class="fa-solid fa-lock"></i> Admin
+            </button>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- 1. BOSH SAHIFA -->
+        <div id="page-home" class="page active">
+            <div class="install-banner">
+                <div class="install-banner-left">
+                    <div class="cap-badge" aria-hidden="true">
+                        <svg viewBox="0 0 64 64" width="28" height="28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <polygon points="32,12 56,23 32,34 8,23" fill="#FFFFFF"/>
+                            <path d="M18 29V41C18 45.2 24.3 49 32 49C39.7 49 46 45.2 46 41V29L32 35.5L18 29Z" fill="#E2E8F0"/>
+                            <line x1="52" y1="24.5" x2="52" y2="39" stroke="#FBBF24" stroke-width="2.6" stroke-linecap="round"/>
+                            <circle cx="52" cy="41.5" r="3.2" fill="#FBBF24"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="install-banner-title">Ulug'bek Academy ilovasini o'rnating</div>
+                        <div class="install-banner-sub">Telefoningiz ekranida talaba kepkasi belgisi bilan chiqadi</div>
+                    </div>
+                </div>
+                <button class="install-action-btn" onclick="triggerInstall()">
+                    <i class="fa-solid fa-mobile-screen-button"></i> Yuklab olish
+                </button>
+            </div>
+
+            <div class="hero-heading">
+                <h2>Nega aynan Ulug'bek Academy?</h2>
+                <p>O'qituvchi bilan yuzma-yuz va amaliy yondashuv hamda o'quvchilarning real natijalari</p>
+            </div>
+
+            <!-- Sertifikatlar aylanma chiziqda -->
+            <div class="sub-block-header">
+                <div class="sub-block-left">
+                    <i class="fa-solid fa-certificate" style="color: var(--emerald);"></i>
+                    <span>Sertifikatlar</span>
+                </div>
+                <span class="swipe-hint">Aylanma chiziq</span>
+            </div>
+            <div class="cert-marquee-box">
+                <div id="cert-marquee-track" class="cert-marquee-track"></div>
+            </div>
+
+            <div class="hero-heading" style="margin-top: 6px; margin-bottom: 14px;">
+                <h2 style="font-size: 1.4rem;">O'quvchilar natijalari</h2>
+                <p>Cheksiz miqdordagi sertifikatlar, videolar va guruh rasmlari</p>
+            </div>
+
+            <!-- 1) Natija videolari -->
+            <div class="sub-block-header">
+                <div class="sub-block-left">
+                    <i class="fa-solid fa-video" style="color: var(--primary);"></i>
+                    <span>Natija videolari</span>
+                    <span class="pill" id="video-count-pill">0 ta</span>
+                </div>
+                <span class="swipe-hint">Chapga suring →</span>
+            </div>
+            <div id="results-videos" class="video-slider"></div>
+
+            <!-- 2) Videolardan keyin: O'qituvchi va guruh rasmlari -->
+            <div class="sub-block-header">
+                <div class="sub-block-left">
+                    <i class="fa-solid fa-users" style="color: var(--emerald);"></i>
+                    <span>O'qituvchi va guruh rasmlari</span>
+                    <span class="pill pill-cert" id="group-count-pill">0 ta</span>
+                </div>
+                <span class="swipe-hint">Chapga suring →</span>
+            </div>
+            <div id="group-photos-list" class="group-photos-slider"></div>
+        </div>
+
+        <!-- 2. KURSLAR VA KUNLAR -->
+        <div id="page-courses" class="page">
+            <div class="hero-heading">
+                <h2>Kurslar va dars kunlari</h2>
+                <p>Kurs narxlari va qaysi kunlarda dars borligi</p>
+            </div>
+            <div id="courses-list"></div>
+        </div>
+
+        <!-- 3. DARS JARAYONLARI -->
+        <div id="page-lessons" class="page">
+            <div class="hero-heading">
+                <h2>Dars jarayonlari</h2>
+                <p>Dars jarayonidan videolar — bosing va ilova ichida katta ekranda ko'ring</p>
+            </div>
+            <div id="lessons-list" class="lessons-stack"></div>
+        </div>
+
+        <!-- 4. RO'YXATDAN O'TISH VA ALOQA -->
+        <div id="page-register" class="page">
+            <div class="hero-heading">
+                <h2>Kursga yozilish va aloqa</h2>
+                <p>Kurs hamda o'zingizga ma'qul dars kunini tanlang yoki admin bilan bog'laning</p>
+            </div>
+
+            <div class="card">
+                <form id="reg-form" onsubmit="submitApplication(event)">
+                    <div class="form-group">
+                        <label>Ism va familiyangiz</label>
+                        <input type="text" id="reg-name" class="form-control" placeholder="Masalan: Javohirbek Rustamov" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Telefon raqamingiz</label>
+                        <input type="tel" id="reg-phone" class="form-control" placeholder="+998 90 123 45 67" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Kursni tanlang</label>
+                        <select id="reg-course" class="form-control" onchange="populateCourseDays()" required></select>
+                    </div>
+                    <div class="form-group">
+                        <label>O'zingizga ma'qul dars kuni va vaqtini tanlang</label>
+                        <select id="reg-day" class="form-control" required></select>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fa-solid fa-paper-plane"></i> Ro'yxatdan o'tish
+                    </button>
+                </form>
+            </div>
+
+            <div class="hero-heading" style="margin-top: 22px; margin-bottom: 12px;">
+                <h2 style="font-size: 1.35rem;">Admin bilan bog'lanish</h2>
+                <p>Telefon, Telegram va Instagram orqali bog'laning</p>
+            </div>
+            <div id="contact-list" class="contact-list"></div>
+        </div>
+
+        <!-- 5. ADMIN PANEL -->
+        <div id="page-admin" class="page">
+            <div class="hero-heading">
+                <h2>Admin boshqaruv paneli</h2>
+                <p>Saqlangan har bir o'zgarish barcha foydalanuvchilarda avtomatik yangilanadi</p>
+            </div>
+
+            <div id="admin-login" class="card">
+                <p style="font-size: 0.86rem; color: var(--muted); margin-bottom: 12px;">
+                    Kirish parolini kiriting (standart parol: <b>1234</b>):
+                </p>
+                <div class="form-group">
+                    <input type="password" id="admin-pass-input" class="form-control" placeholder="Parol..." onkeypress="if(event.key==='Enter') loginAdmin()">
+                </div>
+                <button class="btn btn-primary" onclick="loginAdmin()">
+                    <i class="fa-solid fa-right-to-bracket"></i> Kirish
+                </button>
+            </div>
+
+            <div id="admin-panel" style="display: none;">
+                <div class="admin-tabs">
+                    <button class="admin-tab active" onclick="switchTab('t-results', this)">Natijalar</button>
+                    <button class="admin-tab" onclick="switchTab('t-courses', this)">Kurslar</button>
+                    <button class="admin-tab" onclick="switchTab('t-lessons', this)">Dars videolari</button>
+                    <button class="admin-tab" onclick="switchTab('t-apps', this)">Arizalar (<span id="apps-badge">0</span>)</button>
+                    <button class="admin-tab" onclick="switchTab('t-contact', this)">Aloqa</button>
+                    <button class="admin-tab" onclick="switchTab('t-pass', this)">Parol</button>
+                </div>
+
+                <!-- Tab 1: Natijalar -->
+                <div id="t-results" class="admin-section active card">
+                    <h3 style="margin-bottom: 12px; font-size: 1rem;">Sertifikat, Rasm yoki Video qo'shish (Cheksiz)</h3>
+                    <div class="form-group">
+                        <label>Turi</label>
+                        <select id="res-type" class="form-control" onchange="toggleResFields()">
+                            <option value="cert">Sertifikat rasmi (Aylanma chiziqda chiqadi — cheksiz)</option>
+                            <option value="group">O'qituvchi va guruh rasmi (Videolardan keyin chiqadi)</option>
+                            <option value="video-url">Video havola (YouTube / Instagram / MP4)</option>
+                            <option value="video-file">Video fayl (Kompyuter / Telefondan)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Sarlavha / Izoh (bir nechta fayl tanlansa avtomatik raqamlanadi)</label>
+                        <input type="text" id="res-title" class="form-control" placeholder="Masalan: B2 Sertifikat yoki O'qituvchi va guruh">
+                    </div>
+                    <div class="form-group" id="res-img-box">
+                        <label>Rasm fayllari (1 ta yoki cheksiz ko'p rasm tanlash mumkin)</label>
+                        <input type="file" id="res-img-file" class="form-control" accept="image/*" multiple>
+                        <p class="hint-note">Xohlagancha sertifikat yoki guruh rasmini birvarakayiga tanlab yuklayvering.</p>
+                    </div>
+                    <div class="form-group" id="res-url-box" style="display:none;">
+                        <label>Video havolasi (YouTube, Instagram yoki MP4)</label>
+                        <input type="text" id="res-url-input" class="form-control" placeholder="https://www.instagram.com/reel/... yoki https://youtu.be/...">
+                    </div>
+                    <div class="form-group" id="res-vid-box" style="display:none;">
+                        <label>Video fayllar (1 ta yoki ko'p video tanlash mumkin)</label>
+                        <input type="file" id="res-vid-file" class="form-control" accept="video/*" multiple>
+                    </div>
+                    <button class="btn btn-success" onclick="addResult()"><i class="fa-solid fa-plus"></i> Joylashtirish</button>
+
+                    <div id="edit-result-box" class="edit-box" style="display:none;">
+                        <h4 style="font-size:0.9rem; margin-bottom:8px;">Elementni o'zgartirish (tahrirlash)</h4>
+                        <input type="hidden" id="edit-res-id">
+                        <div class="form-group">
+                            <label>Yangi sarlavha / izoh</label>
+                            <input type="text" id="edit-res-title" class="form-control">
+                        </div>
+                        <div class="form-group" id="edit-res-img-group">
+                            <label>Yangi rasm tanlash (ixtiyoriy)</label>
+                            <input type="file" id="edit-res-img-file" class="form-control" accept="image/*">
+                        </div>
+                        <div style="display:flex; gap:8px;">
+                            <button class="btn btn-primary" onclick="saveEditedResult()"><i class="fa-solid fa-check"></i> Saqlash</button>
+                            <button type="button" class="btn btn-danger" onclick="cancelEditResult()">Bekor</button>
+                        </div>
+                    </div>
+
+                    <hr style="margin: 16px 0; border: 0; border-top: 1px solid var(--border);">
+                    <div id="adm-results"></div>
+                </div>
+
+                <!-- Tab 2: Kurslar -->
+                <div id="t-courses" class="admin-section card">
+                    <h3 style="margin-bottom: 12px; font-size: 1rem;">Kurs narxi va dars kunlarini qo'shish</h3>
+                    <div class="form-group">
+                        <label>Kurs nomi</label>
+                        <input type="text" id="c-name" class="form-control" placeholder="Masalan: IELTS Intensive">
+                    </div>
+                    <div class="form-group">
+                        <label>Kurs narxi</label>
+                        <input type="text" id="c-price" class="form-control" placeholder="Masalan: 600 000 so'm / oy">
+                    </div>
+                    <div class="form-group">
+                        <label>Dars kunlari va vaqtlari (bir nechta guruh bo'lsa vergul bilan yozing)</label>
+                        <input type="text" id="c-days" class="form-control" placeholder="Masalan: Du-Chor-Ju 14:00, Se-Pay-Sha 16:00">
+                    </div>
+                    <button class="btn btn-success" onclick="addCourse()"><i class="fa-solid fa-plus"></i> Kursni saqlash</button>
+                    <hr style="margin: 16px 0; border: 0; border-top: 1px solid var(--border);">
+                    <div id="adm-courses"></div>
+                </div>
+
+                <!-- Tab 3: Dars videolari -->
+                <div id="t-lessons" class="admin-section card">
+                    <h3 style="margin-bottom: 12px; font-size: 1rem;">Dars jarayonidan video yuklash (Cheksiz)</h3>
+                    <div class="form-group">
+                        <label>Yuklash usuli</label>
+                        <select id="les-mode" class="form-control" onchange="toggleLesFields()">
+                            <option value="url">Havola (YouTube / Instagram / MP4)</option>
+                            <option value="file">Kompyuter / Telefondan video fayllar</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Dars videosi sarlavhasi</label>
+                        <input type="text" id="les-title" class="form-control" placeholder="Masalan: Speaking amaliy darsi">
+                    </div>
+                    <div class="form-group" id="les-url-box">
+                        <label>Video havolasi</label>
+                        <input type="text" id="les-url-input" class="form-control" placeholder="YouTube, Instagram yoki MP4 havola...">
+                    </div>
+                    <div class="form-group" id="les-file-box" style="display:none;">
+                        <label>Video fayllarni tanlang (1 ta yoki ko'p video)</label>
+                        <input type="file" id="les-file-input" class="form-control" accept="video/*" multiple>
+                    </div>
+                    <button class="btn btn-success" onclick="addLesson()"><i class="fa-solid fa-upload"></i> Videoni qo'shish</button>
+                    <hr style="margin: 16px 0; border: 0; border-top: 1px solid var(--border);">
+                    <div id="adm-lessons"></div>
+                </div>
+
+                <!-- Tab 4: Arizalar -->
+                <div id="t-apps" class="admin-section card">
+                    <h3 style="margin-bottom: 12px; font-size: 1rem;">Kelgan arizalar</h3>
+                    <div id="adm-apps"></div>
+                </div>
+
+                <!-- Tab 5: Aloqa -->
+                <div id="t-contact" class="admin-section card">
+                    <h3 style="margin-bottom: 12px; font-size: 1rem;">Admin aloqa ma'lumotlari</h3>
+                    <div class="form-group">
+                        <label>Telefon raqam</label>
+                        <input type="text" id="ct-tel" class="form-control" placeholder="+998901234567">
+                    </div>
+                    <div class="form-group">
+                        <label>Telegram username (@ belgisiz)</label>
+                        <input type="text" id="ct-tg" class="form-control" placeholder="ulugbek_academy">
+                    </div>
+                    <div class="form-group">
+                        <label>Instagram username (@ belgisiz)</label>
+                        <input type="text" id="ct-ig" class="form-control" placeholder="ulugbek_academy">
+                    </div>
+                    <button class="btn btn-primary" onclick="saveContact()"><i class="fa-solid fa-save"></i> Saqlash</button>
+                </div>
+
+                <!-- Tab 6: Parol -->
+                <div id="t-pass" class="admin-section card">
+                    <h3 style="margin-bottom: 12px; font-size: 1rem;">Admin panel parolini o'zgartirish</h3>
+                    <div class="form-group">
+                        <label>Yangi parol</label>
+                        <input type="password" id="new-pass" class="form-control" placeholder="Kamida 4 belgi...">
+                    </div>
+                    <div class="form-group">
+                        <label>Yangi parolni tasdiqlang</label>
+                        <input type="password" id="new-pass-2" class="form-control" placeholder="Parolni qayta kiriting...">
+                    </div>
+                    <button class="btn btn-primary" onclick="updatePassword()"><i class="fa-solid fa-key"></i> Parolni yangilash</button>
+                </div>
+
+                <button class="btn btn-danger" style="width: 100%; margin-top: 6px;" onclick="logoutAdmin()">
+                    <i class="fa-solid fa-right-from-bracket"></i> Admin paneldan chiqish
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="mediaViewer" class="viewer-modal" onclick="handleBackdropClick(event)">
+        <div class="viewer-box">
+            <div class="viewer-top">
+                <div id="viewerTitle" class="viewer-title">Media</div>
+                <button class="viewer-close" onclick="closeViewer()" aria-label="Yopish">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div id="viewerStage" class="viewer-stage"></div>
+        </div>
+    </div>
+
+    <nav class="bottom-nav">
+        <button class="nav-btn active" onclick="showPage('page-home', this)">
+            <i class="fa-solid fa-house"></i>
+            <span>Asosiy</span>
+        </button>
+        <button class="nav-btn" onclick="showPage('page-courses', this)">
+            <i class="fa-solid fa-calendar-days"></i>
+            <span>Kurslar</span>
+        </button>
+        <button class="nav-btn" onclick="showPage('page-lessons', this)">
+            <i class="fa-solid fa-clapperboard"></i>
+            <span>Darslar</span>
+        </button>
+        <button class="nav-btn" onclick="showPage('page-register', this)">
+            <i class="fa-solid fa-user-plus"></i>
+            <span>Yozilish</span>
+        </button>
+    </nav>
+
+    <script>
+        /* Talaba kepkasi (grad cap) ikonka va PWA manifest */
+        const capSvgMarkup = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" width="192" height="192">
+            <rect width="192" height="192" rx="44" fill="#102A43"/>
+            <polygon points="96,38 164,69 96,100 28,69" fill="#FFFFFF"/>
+            <path d="M56 85V122C56 135 73.9 147 96 147C118.1 147 136 135 136 122V85L96 103L56 85Z" fill="#E2E8F0"/>
+            <line x1="152" y1="73" x2="152" y2="117" stroke="#FBBF24" stroke-width="7.5" stroke-linecap="round"/>
+            <circle cx="152" cy="124" r="9.5" fill="#FBBF24"/>
+        </svg>`;
+        const capIconDataUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(capSvgMarkup);
+
+        (function setupAppIcons() {
+            const linkIcon = document.createElement('link');
+            linkIcon.rel = 'icon';
+            linkIcon.type = 'image/svg+xml';
+            linkIcon.href = capIconDataUrl;
+            document.head.appendChild(linkIcon);
+
+            const appleIcon = document.createElement('link');
+            appleIcon.rel = 'apple-touch-icon';
+            appleIcon.href = capIconDataUrl;
+            document.head.appendChild(appleIcon);
+
+            const manifestObj = {
+                name: "Ulug'bek Academy",
+                short_name: "Ulug'bek Academy",
+                start_url: "./",
+                display: "standalone",
+                background_color: "#102A43",
+                theme_color: "#102A43",
+                icons: [
+                    { src: capIconDataUrl, sizes: "192x192", type: "image/svg+xml", purpose: "any" },
+                    { src: capIconDataUrl, sizes: "512x512", type: "image/svg+xml", purpose: "any" }
+                ]
+            };
+            const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+            const manifestLink = document.createElement('link');
+            manifestLink.rel = 'manifest';
+            manifestLink.href = URL.createObjectURL(manifestBlob);
+            document.head.appendChild(manifestLink);
+        })();
+
+        let deferredInstallPrompt = null;
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredInstallPrompt = e;
+        });
+
+        async function triggerInstall() {
+            if (deferredInstallPrompt) {
+                deferredInstallPrompt.prompt();
+                await deferredInstallPrompt.userChoice;
+                deferredInstallPrompt = null;
+                return;
+            }
+            const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+            if (isIOS) {
+                alert("iPhone/iPad da ilovani ekranga qo'shish uchun Safari pastidagi 'Ulashish' (Share) tugmasini bosing va 'Add to Home Screen' ni tanlang. Nomi: Ulug'bek Academy.");
+            } else {
+                alert("Brauzer menyusidan (⋮) 'Add to Home screen' yoki 'Install app' tugmasini bosing — telefoningizda 'Ulug'bek Academy' belgisi paydo bo'ladi.");
+            }
+        }
+
+        /* FIREBASE REALTIME DATABASE — HAMMADA AVTOMATIK SINXRONLASH */
+        const FIREBASE_DB_URL = 'https://ulugbek-academy-default-rtdb.europe-west1.firebasedatabase.app';
+        const CLOUD_NODE_URL = `${FIREBASE_DB_URL}/ulugbekAcademyState.json`;
+
+        const DB_NAME = 'UlugbekAcademyUnlimitedDB';
+        const STORE_NAME = 'appStateStore';
+        const META_KEY = 'ulugbekAcademy_meta_v1';
+
+        const initialDB = {
+            updatedAt: 0,
+            adminPass: '1234',
+            results: [
+                { id: 1, type: 'video', title: "1-o'quvchi natija videosi", src: 'https://www.youtube.com/embed/dQw4w9WgXcQ' },
+                { id: 2, type: 'video', title: "2-o'quvchi fikri", src: 'https://www.youtube.com/embed/dQw4w9WgXcQ' },
+                { id: 11, type: 'group', title: "O'qituvchi va B2 guruh o'quvchilari", src: 'https://via.placeholder.com/560x360/047857/FFFFFF?text=Oqituvchi+%2B+Guruh+1' },
+                { id: 12, type: 'group', title: "Amaliy dars — guruh bilan birga", src: 'https://via.placeholder.com/560x360/1E40AF/FFFFFF?text=Oqituvchi+%2B+Guruh+2' },
+                { id: 21, type: 'cert', title: 'Olimova Shaxnoza — B2 (57)', src: 'https://via.placeholder.com/480x360/1E40AF/FFFFFF?text=Olimova+Shaxnoza+B2' },
+                { id: 22, type: 'cert', title: 'Avazova Navbahor — B2 (52)', src: 'https://via.placeholder.com/480x360/047857/FFFFFF?text=Avazova+Navbahor+B2' },
+                { id: 23, type: 'cert', title: 'Qilichova Orasta — B2 (59)', src: 'https://via.placeholder.com/480x360/102A43/FFFFFF?text=Qilichova+Orasta+B2' },
+                { id: 24, type: 'cert', title: "O'rolova Gulshoda — B2 (62)", src: 'https://via.placeholder.com/480x360/1D4ED8/FFFFFF?text=Orolova+Gulshoda+B2' },
+                { id: 25, type: 'cert', title: 'Norov Abubakir — B2 (51)', src: 'https://via.placeholder.com/480x360/065F46/FFFFFF?text=Norov+Abubakir+B2' },
+                { id: 26, type: 'cert', title: 'Rajabova Nilufar — B2 (53)', src: 'https://via.placeholder.com/480x360/1E293B/FFFFFF?text=Rajabova+Nilufar+B2' },
+                { id: 27, type: 'cert', title: 'Odilova Farangiz — B2 (56)', src: 'https://via.placeholder.com/480x360/047857/FFFFFF?text=Odilova+Farangiz+B2' }
+            ],
+            courses: [
+                { id: 1, name: 'General English', price: "450 000 so'm / oy", days: ['Du-Chor-Ju | 14:00', 'Se-Pay-Sha | 10:00'] },
+                { id: 2, name: 'IELTS / Intensive', price: "600 000 so'm / oy", days: ['Du-Chor-Ju | 16:00', 'Se-Pay-Sha | 15:00'] }
+            ],
+            lessons: [
+                { id: 1, title: "Dars jarayonidan amaliy mashg'ulot", src: 'https://www.youtube.com/embed/dQw4w9WgXcQ' }
+            ],
+            contacts: {
+                tel: '+998901234567',
+                tg: 'ulugbek_academy',
+                ig: 'ulugbek_academy'
+            },
+            applications: []
+        };
+
+        let db = JSON.parse(JSON.stringify(initialDB));
+        let idbPromise = null;
+        let lastKnownSignature = '';
+
+        function normalizeState(raw) {
+            const merged = { ...JSON.parse(JSON.stringify(initialDB)), ...(raw || {}) };
+            if (!merged.adminPass) merged.adminPass = '1234';
+            merged.results = Array.isArray(merged.results) ? merged.results : [];
+            merged.courses = Array.isArray(merged.courses) ? merged.courses : [];
+            merged.lessons = Array.isArray(merged.lessons) ? merged.lessons : [];
+            merged.applications = Array.isArray(merged.applications) ? merged.applications : [];
+            merged.contacts = { ...initialDB.contacts, ...(merged.contacts || {}) };
+            if (typeof merged.updatedAt !== 'number') merged.updatedAt = 0;
+            return merged;
+        }
+
+        function openIDB() {
+            if (idbPromise) return idbPromise;
+            idbPromise = new Promise((resolve) => {
+                if (!('indexedDB' in window)) return resolve(null);
+                const req = indexedDB.open(DB_NAME, 1);
+                req.onupgradeneeded = (e) => {
+                    const idb = e.target.result;
+                    if (!idb.objectStoreNames.contains(STORE_NAME)) {
+                        idb.createObjectStore(STORE_NAME);
+                    }
+                };
+                req.onsuccess = (e) => resolve(e.target.result);
+                req.onerror = () => resolve(null);
+            });
+            return idbPromise;
+        }
+
+        async function saveLocalOnly(stateObj) {
+            const idb = await openIDB();
+            if (idb) {
+                await new Promise((resolve) => {
+                    const tx = idb.transaction(STORE_NAME, 'readwrite');
+                    tx.objectStore(STORE_NAME).put(stateObj, 'main');
+                    tx.oncomplete = () => resolve();
+                    tx.onerror = () => resolve();
+                });
+            } else {
+                try { localStorage.setItem(META_KEY, JSON.stringify(stateObj)); } catch (_) {}
+            }
+        }
+
+        async function fetchCloudState() {
+            const res = await fetch(`${CLOUD_NODE_URL}?t=${Date.now()}`, { cache: 'no-store' });
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            return await res.json();
+        }
+
+        async function pushCloudState(stateObj) {
+            const res = await fetch(CLOUD_NODE_URL, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(stateObj)
+            });
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        }
+
+        async function syncFromCloud(showToastOnUpdate = false) {
+            try {
+                const cloudRaw = await fetchCloudState();
+                if (cloudRaw && typeof cloudRaw === 'object') {
+                    const cloudState = normalizeState(cloudRaw);
+                    const sig = JSON.stringify(cloudState);
+                    if (sig !== lastKnownSignature) {
+                        lastKnownSignature = sig;
+                        db = cloudState;
+                        await saveLocalOnly(db);
+                        render();
+                        if (showToastOnUpdate) notify("Ma'lumotlar yangilandi");
+                    }
+                } else {
+                    // Bulut hali bo'sh bo'lsa, boshlang'ich holatni yozib qo'yamiz
+                    const localState = normalizeState(db);
+                    localState.updatedAt = Date.now();
+                    await pushCloudState(localState);
+                    lastKnownSignature = JSON.stringify(localState);
+                }
+            } catch (_) {
+                // Offline bo'lsa lokal ma'lumot bilan ishlash davom etadi
+            }
+        }
+
+        async function loadDB() {
+            const idb = await openIDB();
+            if (idb) {
+                const saved = await new Promise((resolve) => {
+                    const tx = idb.transaction(STORE_NAME, 'readonly');
+                    const g = tx.objectStore(STORE_NAME).get('main');
+                    g.onsuccess = () => resolve(g.result || null);
+                    g.onerror = () => resolve(null);
+                });
+                if (saved) db = normalizeState(saved);
+            } else {
+                const ls = localStorage.getItem(META_KEY);
+                if (ls) {
+                    try { db = normalizeState(JSON.parse(ls)); } catch (_) {}
+                }
+            }
+            lastKnownSignature = JSON.stringify(db);
+            render();
+
+            await syncFromCloud(false);
+
+            // Har 3 soniyada bulutdagi o'zgarishlarni tekshirib, hammada avtomatik yangilash
+            setInterval(() => {
+                if (!document.hidden) syncFromCloud(true);
+            }, 3000);
+
+            document.addEventListener('visibilitychange', () => {
+                if (!document.hidden) syncFromCloud(true);
+            });
+        }
+
+        async function saveDB() {
+            db.updatedAt = Date.now();
+            db = normalizeState(db);
+            lastKnownSignature = JSON.stringify(db);
+            await saveLocalOnly(db);
+            render();
+
+            try {
+                await pushCloudState(db);
+            } catch (_) {
+                notify("Saqlandi (internet ulansa bulutga ham yuboriladi)");
+            }
+        }
+
+        function notify(text) {
+            const el = document.getElementById('toast');
+            el.textContent = text;
+            el.style.display = 'block';
+            clearTimeout(window._t);
+            window._t = setTimeout(() => { el.style.display = 'none'; }, 2400);
+        }
+
+        function formatMediaUrl(url) {
+            const u = (url || '').trim();
+            if (!u) return '';
+            if (u.includes('youtube.com/watch?v=')) {
+                const id = u.split('v=')[1].split('&')[0];
+                return `https://www.youtube.com/embed/${id}`;
+            }
+            if (u.includes('youtu.be/')) {
+                const id = u.split('youtu.be/')[1].split('?')[0];
+                return `https://www.youtube.com/embed/${id}`;
+            }
+            if (u.includes('youtube.com/shorts/')) {
+                const id = u.split('shorts/')[1].split('?')[0];
+                return `https://www.youtube.com/embed/${id}`;
+            }
+            if (u.includes('instagram.com/reel/') || u.includes('instagram.com/p/')) {
+                const clean = u.split('?')[0].replace(/\/$/, '');
+                return `${clean}/embed`;
+            }
+            return u;
+        }
+
+        function isEmbedLink(src) {
+            return src.includes('youtube.com/embed') || src.includes('instagram.com/');
+        }
+
+        function buildVideoThumb(src, title) {
+            if (!isEmbedLink(src)) {
+                return `
+                    <video src="${src}#t=0.5" preload="metadata" playsinline muted></video>
+                    <div class="play-overlay-btn"><i class="fa-solid fa-play"></i></div>`;
+            }
+            const platformLabel = src.includes('instagram.com/') ? 'Instagram Video' : 'YouTube Video';
+            const platformIcon = src.includes('instagram.com/') ? 'fa-brands fa-instagram' : 'fa-brands fa-youtube';
+            return `
+                <div class="link-thumb-placeholder">
+                    <i class="${platformIcon}" style="font-size: 2rem;"></i>
+                    <span>${platformLabel} • Ilova ichida ochish</span>
+                </div>
+                <div class="play-overlay-btn"><i class="fa-solid fa-play"></i></div>`;
+        }
+
+        function openInAppViewer(kind, encodedSrc, title) {
+            const src = decodeURIComponent(encodedSrc);
+            const modal = document.getElementById('mediaViewer');
+            const titleEl = document.getElementById('viewerTitle');
+            const stageEl = document.getElementById('viewerStage');
+            titleEl.textContent = title || 'Media';
+
+            if (kind === 'image') {
+                stageEl.innerHTML = `<img src="${src}" alt="${title}">`;
+            } else if (isEmbedLink(src)) {
+                const sep = src.includes('?') ? '&' : '?';
+                const autoSrc = src.includes('youtube.com/embed') ? `${src}${sep}autoplay=1` : src;
+                stageEl.innerHTML = `<iframe src="${autoSrc}" title="${title}" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; picture-in-picture"></iframe>`;
+            } else {
+                stageEl.innerHTML = `<video src="${src}" controls autoplay playsinline></video>`;
+            }
+            modal.classList.add('open');
+        }
+
+        function closeViewer() {
+            const modal = document.getElementById('mediaViewer');
+            const stageEl = document.getElementById('viewerStage');
+            stageEl.innerHTML = '';
+            modal.classList.remove('open');
+        }
+
+        function handleBackdropClick(e) {
+            if (e.target.id === 'mediaViewer') closeViewer();
+        }
+
+        function showPage(pageId, btn) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function openAdmin() { showPage('page-admin', null); }
+
+        function loginAdmin() {
+            const val = document.getElementById('admin-pass-input').value;
+            if (val === db.adminPass) {
+                document.getElementById('admin-login').style.display = 'none';
+                document.getElementById('admin-panel').style.display = 'block';
+                syncAdminInputs();
+                notify("Admin panel ochildi");
+            } else {
+                alert("Parol noto'g'ri!");
+            }
+        }
+
+        function logoutAdmin() {
+            document.getElementById('admin-login').style.display = 'block';
+            document.getElementById('admin-panel').style.display = 'none';
+            document.getElementById('admin-pass-input').value = '';
+        }
+
+        function switchTab(tabId, btn) {
+            document.querySelectorAll('.admin-section').forEach(s => s.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
+            btn.classList.add('active');
+        }
+
+        function populateCourseDays() {
+            const courseName = document.getElementById('reg-course').value;
+            const daySelect = document.getElementById('reg-day');
+            const prevDay = daySelect.value;
+            daySelect.innerHTML = '';
+            const c = db.courses.find(x => x.name === courseName);
+            const days = c && Array.isArray(c.days) && c.days.length ? c.days : ['Kelishilgan vaqtda'];
+            days.forEach(d => {
+                daySelect.innerHTML += `<option value="${d}">${d}</option>`;
+            });
+            if (prevDay && days.includes(prevDay)) daySelect.value = prevDay;
+        }
+
+        function render() {
+            const resVid = document.getElementById('results-videos');
+            const vidPill = document.getElementById('video-count-pill');
+            const groupSlider = document.getElementById('group-photos-list');
+            const groupPill = document.getElementById('group-count-pill');
+            const marqueeTrack = document.getElementById('cert-marquee-track');
+            const admRes = document.getElementById('adm-results');
+
+            resVid.innerHTML = '';
+            groupSlider.innerHTML = '';
+            marqueeTrack.innerHTML = '';
+            admRes.innerHTML = '';
+
+            const videos = db.results.filter(x => x.type === 'video');
+            const groupPhotos = db.results.filter(x => x.type === 'group');
+            const certs = db.results.filter(x => x.type === 'cert');
+
+            vidPill.textContent = `${videos.length} ta`;
+            groupPill.textContent = `${groupPhotos.length} ta`;
+
+            if (certs.length > 0) {
+                const loopCerts = certs.length === 1 ? [...certs, ...certs, ...certs, ...certs] : [...certs, ...certs];
+                marqueeTrack.innerHTML = loopCerts.map(c => `
+                    <div class="cert-slide-item" onclick="openInAppViewer('image', '${encodeURIComponent(c.src)}', '${c.title.replace(/'/g, "\\'")}')">
+                        <img src="${c.src}" alt="${c.title}">
+                        <div class="cert-slide-caption">${c.title}</div>
+                    </div>`).join('');
+            } else {
+                marqueeTrack.innerHTML = `<p style="padding: 12px 16px; font-size:0.85rem; color:var(--muted);">Hozircha sertifikat rasmlari qo'shilmagan.</p>`;
+            }
+
+            resVid.innerHTML = videos.length
+                ? videos.map(v => `
+                    <div class="video-result-card" onclick="openInAppViewer('video', '${encodeURIComponent(v.src)}', '${v.title.replace(/'/g, "\\'")}')">
+                        <div class="media-thumb-box">
+                            ${buildVideoThumb(v.src, v.title)}
+                        </div>
+                        <div class="video-result-title"><i class="fa-solid fa-circle-play"></i> ${v.title}</div>
+                    </div>`).join('')
+                : `<div class="card" style="width:100%; margin:0;"><p style="font-size:0.85rem; color:var(--muted);">Hozircha natija videolari qo'shilmagan.</p></div>`;
+
+            groupSlider.innerHTML = groupPhotos.length
+                ? groupPhotos.map(g => `
+                    <div class="group-photo-card" onclick="openInAppViewer('image', '${encodeURIComponent(g.src)}', '${g.title.replace(/'/g, "\\'")}')">
+                        <img src="${g.src}" alt="${g.title}">
+                        <div class="group-photo-caption"><i class="fa-solid fa-user-group"></i> ${g.title}</div>
+                    </div>`).join('')
+                : `<div class="card" style="width:100%; margin:0;"><p style="font-size:0.85rem; color:var(--muted);">Hozircha o'qituvchi va guruh rasmlari qo'shilmagan.</p></div>`;
+
+            db.results.forEach(item => {
+                const tagText = item.type === 'video'
+                    ? 'Video'
+                    : item.type === 'group'
+                        ? "O'qituvchi + Guruh"
+                        : 'Sertifikat';
+                admRes.innerHTML += `
+                    <div class="list-row">
+                        <div><span class="mini-tag">${tagText}</span><br><b>${item.title}</b></div>
+                        <div class="row-actions">
+                            <button class="btn btn-edit" onclick="startEditResult(${item.id})" title="O'zgartirish"><i class="fa-solid fa-pen"></i></button>
+                            <button class="btn btn-danger" onclick="delResult(${item.id})" title="O'chirish"><i class="fa-solid fa-trash"></i></button>
+                        </div>
+                    </div>`;
+            });
+
+            const coursesList = document.getElementById('courses-list');
+            const regCourse = document.getElementById('reg-course');
+            const admCourses = document.getElementById('adm-courses');
+            const prevCourse = regCourse.value;
+            coursesList.innerHTML = ''; regCourse.innerHTML = ''; admCourses.innerHTML = '';
+
+            db.courses.forEach(c => {
+                const days = Array.isArray(c.days) ? c.days : [c.days];
+                const chips = days.map(d => `<span class="day-chip"><i class="fa-regular fa-clock"></i> ${d}</span>`).join('');
+                coursesList.innerHTML += `
+                    <div class="card course-card">
+                        <div class="course-top">
+                            <div class="course-name">${c.name}</div>
+                            <div class="course-price">${c.price}</div>
+                        </div>
+                        <div class="days-wrap">${chips}</div>
+                    </div>`;
+                regCourse.innerHTML += `<option value="${c.name}">${c.name}</option>`;
+                admCourses.innerHTML += `
+                    <div class="list-row">
+                        <div><b>${c.name}</b> — ${c.price}<br><small style="color:var(--muted);">${days.join(', ')}</small></div>
+                        <button class="btn btn-danger" onclick="delCourse(${c.id})"><i class="fa-solid fa-trash"></i></button>
+                    </div>`;
+            });
+            if (prevCourse && db.courses.some(x => x.name === prevCourse)) regCourse.value = prevCourse;
+            populateCourseDays();
+
+            const lessonsList = document.getElementById('lessons-list');
+            const admLessons = document.getElementById('adm-lessons');
+            lessonsList.innerHTML = ''; admLessons.innerHTML = '';
+
+            lessonsList.innerHTML = db.lessons.length
+                ? db.lessons.map(l => `
+                    <div class="lesson-big-card" onclick="openInAppViewer('video', '${encodeURIComponent(l.src)}', '${l.title.replace(/'/g, "\\'")}')">
+                        <div class="lesson-big-thumb">
+                            ${buildVideoThumb(l.src, l.title)}
+                        </div>
+                        <div class="lesson-big-body">
+                            <div class="lesson-big-title">${l.title}</div>
+                            <span class="lesson-open-badge"><i class="fa-solid fa-expand"></i> Ko'rish</span>
+                        </div>
+                    </div>`).join('')
+                : `<div class="card"><p style="font-size:0.86rem; color:var(--muted);">Hozircha dars jarayoni videolari qo'shilmagan.</p></div>`;
+
+            db.lessons.forEach(l => {
+                admLessons.innerHTML += `
+                    <div class="list-row">
+                        <b>${l.title}</b>
+                        <button class="btn btn-danger" onclick="delLesson(${l.id})"><i class="fa-solid fa-trash"></i></button>
+                    </div>`;
+            });
+
+            const ct = db.contacts;
+            document.getElementById('contact-list').innerHTML = `
+                <a href="tel:${ct.tel}" class="contact-link c-tel"><i class="fa-solid fa-phone"></i> Telefon: ${ct.tel}</a>
+                <a href="https://t.me/${ct.tg}" target="_blank" class="contact-link c-tg"><i class="fa-brands fa-telegram"></i> Telegram: @${ct.tg}</a>
+                <a href="https://instagram.com/${ct.ig}" target="_blank" class="contact-link c-ig"><i class="fa-brands fa-instagram"></i> Instagram: @${ct.ig}</a>
+            `;
+
+            document.getElementById('apps-badge').textContent = db.applications.length;
+            const admApps = document.getElementById('adm-apps');
+            admApps.innerHTML = db.applications.length === 0
+                ? `<p style="font-size:0.86rem; color:var(--muted);">Hozircha arizalar yo'q.</p>`
+                : '';
+            db.applications.forEach((a, i) => {
+                admApps.innerHTML += `
+                    <div class="list-row">
+                        <div>
+                            <b>${a.name}</b> • <a href="tel:${a.phone}" style="color:var(--primary); text-decoration:none; font-weight:700;">${a.phone}</a><br>
+                            <small style="color:var(--emerald); font-weight:700;">${a.course} — ${a.day}</small>
+                        </div>
+                        <button class="btn btn-danger" onclick="delApp(${i})"><i class="fa-solid fa-check"></i></button>
+                    </div>`;
+            });
+        }
+
+        function syncAdminInputs() {
+            document.getElementById('ct-tel').value = db.contacts.tel;
+            document.getElementById('ct-tg').value = db.contacts.tg;
+            document.getElementById('ct-ig').value = db.contacts.ig;
+        }
+
+        function toggleResFields() {
+            const t = document.getElementById('res-type').value;
+            const isImg = t === 'cert' || t === 'group';
+            document.getElementById('res-img-box').style.display = isImg ? 'block' : 'none';
+            document.getElementById('res-url-box').style.display = t === 'video-url' ? 'block' : 'none';
+            document.getElementById('res-vid-box').style.display = t === 'video-file' ? 'block' : 'none';
+        }
+
+        function toggleLesFields() {
+            const m = document.getElementById('les-mode').value;
+            document.getElementById('les-url-box').style.display = m === 'url' ? 'block' : 'none';
+            document.getElementById('les-file-box').style.display = m === 'file' ? 'block' : 'none';
+        }
+
+        function readFileAsDataURL(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = (e) => resolve(e.target.result);
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+
+        async function addResult() {
+            const type = document.getElementById('res-type').value;
+            const baseTitle = document.getElementById('res-title').value.trim();
+
+            if (type === 'cert' || type === 'group') {
+                const files = Array.from(document.getElementById('res-img-file').files || []);
+                if (!files.length) return alert("Kamida bitta rasm faylini tanlang!");
+
+                for (let i = 0; i < files.length; i++) {
+                    const dataUrl = await readFileAsDataURL(files[i]);
+                    const fallbackName = files[i].name.replace(/\.[^/.]+$/, '');
+                    const label = baseTitle
+                        ? (files.length > 1 ? `${baseTitle} (${i + 1})` : baseTitle)
+                        : fallbackName;
+                    db.results.unshift({
+                        id: Date.now() + i + Math.floor(Math.random() * 1000),
+                        type,
+                        title: label,
+                        src: dataUrl
+                    });
+                }
+                await saveDB();
+                document.getElementById('res-title').value = '';
+                document.getElementById('res-img-file').value = '';
+                notify(`${files.length} ta rasm qo'shildi`);
+            } else if (type === 'video-url') {
+                const src = formatMediaUrl(document.getElementById('res-url-input').value);
+                if (!baseTitle || !src) return alert("Sarlavha va video havolasini kiriting!");
+                db.results.unshift({ id: Date.now(), type: 'video', title: baseTitle, src });
+                await saveDB();
+                document.getElementById('res-title').value = '';
+                document.getElementById('res-url-input').value = '';
+                notify("Video natija qo'shildi");
+            } else {
+                const files = Array.from(document.getElementById('res-vid-file').files || []);
+                if (!files.length) return alert("Kamida bitta video faylni tanlang!");
+
+                for (let i = 0; i < files.length; i++) {
+                    const dataUrl = await readFileAsDataURL(files[i]);
+                    const fallbackName = files[i].name.replace(/\.[^/.]+$/, '');
+                    const label = baseTitle
+                        ? (files.length > 1 ? `${baseTitle} (${i + 1})` : baseTitle)
+                        : fallbackName;
+                    db.results.unshift({
+                        id: Date.now() + i + Math.floor(Math.random() * 1000),
+                        type: 'video',
+                        title: label,
+                        src: dataUrl
+                    });
+                }
+                await saveDB();
+                document.getElementById('res-title').value = '';
+                document.getElementById('res-vid-file').value = '';
+                notify(`${files.length} ta video fayl qo'shildi`);
+            }
+        }
+
+        function startEditResult(id) {
+            const item = db.results.find(x => x.id === id);
+            if (!item) return;
+            document.getElementById('edit-res-id').value = item.id;
+            document.getElementById('edit-res-title').value = item.title;
+            document.getElementById('edit-res-img-file').value = '';
+            document.getElementById('edit-res-img-group').style.display = item.type === 'video' ? 'none' : 'block';
+            document.getElementById('edit-result-box').style.display = 'block';
+            document.getElementById('edit-result-box').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function cancelEditResult() {
+            document.getElementById('edit-res-id').value = '';
+            document.getElementById('edit-result-box').style.display = 'none';
+        }
+
+        async function saveEditedResult() {
+            const id = Number(document.getElementById('edit-res-id').value);
+            const title = document.getElementById('edit-res-title').value.trim();
+            const file = document.getElementById('edit-res-img-file').files[0];
+            const idx = db.results.findIndex(x => x.id === id);
+            if (idx === -1) return;
+            if (!title) return alert("Sarlavha bo'sh bo'lmasin!");
+
+            if (file) {
+                const dataUrl = await readFileAsDataURL(file);
+                db.results[idx].title = title;
+                db.results[idx].src = dataUrl;
+                await saveDB();
+                cancelEditResult();
+                notify("Rasm va izoh yangilandi");
+            } else {
+                db.results[idx].title = title;
+                await saveDB();
+                cancelEditResult();
+                notify("Izoh yangilandi");
+            }
+        }
+
+        async function delResult(id) {
+            db.results = db.results.filter(x => x.id !== id);
+            await saveDB();
+        }
+
+        async function addCourse() {
+            const name = document.getElementById('c-name').value.trim();
+            const price = document.getElementById('c-price').value.trim();
+            const rawDays = document.getElementById('c-days').value.trim();
+            if (!name || !price || !rawDays) return alert("Kurs nomi, narxi va dars kunlarini kiriting!");
+            const days = rawDays.split(',').map(s => s.trim()).filter(Boolean);
+            db.courses.push({ id: Date.now(), name, price, days });
+            await saveDB();
+            document.getElementById('c-name').value = '';
+            document.getElementById('c-price').value = '';
+            document.getElementById('c-days').value = '';
+            notify("Kurs qo'shildi");
+        }
+
+        async function delCourse(id) {
+            db.courses = db.courses.filter(x => x.id !== id);
+            await saveDB();
+        }
+
+        async function addLesson() {
+            const mode = document.getElementById('les-mode').value;
+            const baseTitle = document.getElementById('les-title').value.trim();
+
+            if (mode === 'url') {
+                const src = formatMediaUrl(document.getElementById('les-url-input').value);
+                if (!baseTitle || !src) return alert("Sarlavha va video havolasini kiriting!");
+                db.lessons.unshift({ id: Date.now(), title: baseTitle, src });
+                await saveDB();
+                document.getElementById('les-title').value = '';
+                document.getElementById('les-url-input').value = '';
+                notify("Dars videosi qo'shildi");
+            } else {
+                const files = Array.from(document.getElementById('les-file-input').files || []);
+                if (!files.length) return alert("Kamida bitta video faylni tanlang!");
+
+                for (let i = 0; i < files.length; i++) {
+                    const dataUrl = await readFileAsDataURL(files[i]);
+                    const fallbackName = files[i].name.replace(/\.[^/.]+$/, '');
+                    const label = baseTitle
+                        ? (files.length > 1 ? `${baseTitle} (${i + 1})` : baseTitle)
+                        : fallbackName;
+                    db.lessons.unshift({
+                        id: Date.now() + i + Math.floor(Math.random() * 1000),
+                        title: label,
+                        src: dataUrl
+                    });
+                }
+                await saveDB();
+                document.getElementById('les-title').value = '';
+                document.getElementById('les-file-input').value = '';
+                notify(`${files.length} ta dars videosi qo'shildi`);
+            }
+        }
+
+        async function delLesson(id) {
+            db.lessons = db.lessons.filter(x => x.id !== id);
+            await saveDB();
+        }
+
+        async function saveContact() {
+            db.contacts = {
+                tel: document.getElementById('ct-tel').value.trim(),
+                tg: document.getElementById('ct-tg').value.trim().replace(/^@/, ''),
+                ig: document.getElementById('ct-ig').value.trim().replace(/^@/, '')
+            };
+            await saveDB();
+            notify("Aloqa ma'lumotlari saqlandi");
+        }
+
+        async function updatePassword() {
+            const p1 = document.getElementById('new-pass').value.trim();
+            const p2 = document.getElementById('new-pass-2').value.trim();
+            if (p1.length < 4) return alert("Parol kamida 4 ta belgidan iborat bo'lsin!");
+            if (p1 !== p2) return alert("Parollar bir xil emas!");
+            db.adminPass = p1;
+            await saveDB();
+            document.getElementById('new-pass').value = '';
+            document.getElementById('new-pass-2').value = '';
+            notify("Yangi parol saqlandi");
+        }
+
+        async function submitApplication(e) {
+            e.preventDefault();
+            const name = document.getElementById('reg-name').value.trim();
+            const phone = document.getElementById('reg-phone').value.trim();
+            const course = document.getElementById('reg-course').value;
+            const day = document.getElementById('reg-day').value;
+            db.applications.unshift({ name, phone, course, day });
+            await saveDB();
+            document.getElementById('reg-form').reset();
+            populateCourseDays();
+            notify("Arizangiz yuborildi!");
+        }
+
+        async function delApp(idx) {
+            db.applications.splice(idx, 1);
+            await saveDB();
+        }
+
+        loadDB();
+    </script>
+</body>
+</html>
